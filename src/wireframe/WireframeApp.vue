@@ -61,15 +61,24 @@
       <section id="vantaggi" class="wf-module wf-shell wf-carousel">
         <h2 class="wf-h2 wf-h2--carousel">Non tutti i cobot sono uguali: 8 motivi per scegliere CRX</h2>
         <div class="wf-carousel__viewport">
-          <ul ref="track" class="wf-carousel__track">
+          <ul ref="track" class="wf-carousel__track" @scroll.passive="onScroll">
             <li v-for="b in benefits" :key="b.t" class="wf-vcard">
               <span class="wf-ph wf-vcard__media">▶ MINI VIDEO<br>{{ b.v }}</span>
               <h3 class="wf-h4">{{ b.t }}</h3>
               <p class="wf-vcard__text">{{ b.c }}</p>
             </li>
           </ul>
-          <button type="button" class="wf-carousel__arrow wf-carousel__arrow--prev" aria-label="Vantaggi precedenti" @click="slide(-1)">‹</button>
-          <button type="button" class="wf-carousel__arrow" aria-label="Vantaggi successivi" @click="slide(1)">›</button>
+          <!-- Frecce come nel carosello Drupal di fanuc.eu: "Precedente" solo dopo aver avanzato, "Avanti" finché ci sono card -->
+          <button v-show="page > 0" type="button" class="wf-carousel__arrow wf-carousel__arrow--prev" aria-label="Precedente" @click="slide(-1)">
+            <svg width="20" height="13" viewBox="0 0 20 13" fill="none" aria-hidden="true"><path d="M.5.8 10 11.6 19.5.8" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button v-show="page < pages - 1" type="button" class="wf-carousel__arrow" aria-label="Avanti" @click="slide(1)">
+            <svg width="20" height="13" viewBox="0 0 20 13" fill="none" aria-hidden="true"><path d="M.5.8 10 11.6 19.5.8" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+        </div>
+        <!-- Barra di avanzamento a segmenti: attivo 6px, inattivi 2px -->
+        <div class="wf-carousel__dots">
+          <button v-for="n in pages" :key="n" type="button" class="wf-carousel__dot" :class="{ 'is-active': n - 1 === page }" :aria-label="`Vai alla slide ${n}`" :aria-current="n - 1 === page" @click="goTo(n - 1)"></button>
         </div>
       </section>
 
@@ -86,7 +95,8 @@
       </section>
 
       <!-- 5. IPERAMMORTAMENTO — componente Drupal "Dispositivi CRX": immagine al vivo, pannello scuro sulla metà destra, H2 42/52, testo 20/28 largo 474px, CTA -->
-      <section id="incentivi" class="wf-module wf-banner">
+      <section id="incentivi" class="wf-module wf-shell">
+        <div class="wf-banner">
         <div class="wf-ph wf-banner__img">IMMAGINE · CRX in linea interconnessa</div>
         <div class="wf-banner__panel">
           <div class="wf-banner__text">
@@ -97,6 +107,7 @@
             <a href="#contatto" class="wf-btn wf-btn--light">Scopri se la tua azienda può accedere</a>
             <p class="wf-footnote">Aliquote e requisiti da verificare sulla normativa in vigore prima della pubblicazione. Non è consulenza fiscale.</p>
           </div>
+        </div>
         </div>
       </section>
 
@@ -189,15 +200,40 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 
 const navOpen = ref(false)
 
-// Carosello vantaggi: scorre di una card (384px + 26px di gap)
+// Carosello vantaggi: passo = una card (384px + 26px di gap; su mobile 286 + 16)
 const track = ref<HTMLElement | null>(null)
-function slide(dir: number) {
-  track.value?.scrollBy({ left: dir * 410, behavior: 'smooth' })
+const page = ref(0)
+const pages = ref(1)
+function step() {
+  const el = track.value
+  const card = el?.firstElementChild as HTMLElement | null
+  if (!el || !card) return 410
+  return card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || '0')
 }
+function measure() {
+  const el = track.value
+  if (!el) return
+  pages.value = Math.max(1, Math.ceil((el.scrollWidth - el.clientWidth) / step() - 0.05) + 1)
+  onScroll()
+}
+function onScroll() {
+  const el = track.value
+  if (!el) return
+  const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
+  page.value = atEnd ? pages.value - 1 : Math.round(el.scrollLeft / step())
+}
+function goTo(i: number) {
+  track.value?.scrollTo({ left: i * step(), behavior: 'smooth' })
+}
+function slide(dir: number) {
+  goTo(Math.min(pages.value - 1, Math.max(0, page.value + dir)))
+}
+onMounted(() => { measure(); window.addEventListener('resize', measure) })
+onUnmounted(() => window.removeEventListener('resize', measure))
 const anchors = [
   ['VANTAGGI', '#vantaggi'],
   ['APPLICAZIONI', '#applicazioni'],
@@ -360,8 +396,17 @@ body { margin: 0; }
 .wf-vcard__media { width: 172px; height: 172px; margin: 0 auto; font-size: 11px; font-weight: 700; }
 .wf-vcard .wf-h4 { margin: 20px 0; }
 .wf-vcard__text { font-size: 16px; line-height: 24px; }
-.wf-carousel__arrow { position: absolute; top: 236px; right: 100px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+/* Frecce Drupal: cerchio 40px a cavallo del bordo del contenuto, centrate sull'altezza delle card, chevron 20×13 */
+.wf-carousel__arrow { position: absolute; top: 50%; right: 100px; transform: translateY(-50%); width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 0; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.wf-carousel__arrow svg { transform: rotate(-90deg); }
 .wf-carousel__arrow--prev { right: auto; left: -20px; }
+.wf-carousel__arrow--prev svg { transform: rotate(90deg); }
+.wf-carousel__arrow:focus-visible, .wf-carousel__dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Barra a segmenti: 64px sotto le card, segmenti 230px, attivo 6px, inattivi 2px */
+.wf-carousel__dots { display: flex; justify-content: center; align-items: center; margin-top: 64px; }
+.wf-carousel__dot { flex: 0 1 230px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.wf-carousel__dot::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; transform: translateY(-50%); background: var(--line); border-radius: 100px; }
+.wf-carousel__dot.is-active::before { height: 6px; background: var(--ink); }
 
 /* 4 · Griglia applicazioni: 3 colonne, tessere 379×112, gap 32px, padding 0 16 0 15, immagine 120×80, etichetta 16/22 bold maiuscola, angolo tagliato */
 .wf-intro { margin: -16px 0 32px; max-width: 820px; }
@@ -370,10 +415,13 @@ body { margin: 0; }
 .wf-tile__img { flex: 0 0 120px; height: 80px; padding: 0; font-size: 11px; background: #a6a6a6; color: #fff; }
 .wf-tile__label { margin-left: 16px; font-size: 16px; line-height: 22px; font-weight: 700; text-transform: uppercase; }
 
-/* 5 · Banner ("Dispositivi CRX"): immagine al vivo, pannello scuro sulla metà destra, testo largo 474px a 96px dal bordo del pannello */
-.wf-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 620px; }
+/* 5 · Banner ("Dispositivi CRX", fanuc.eu @1440): dentro i margini (1185×893), pannello #06161F con opacity .8 sulla metà destra,
+   testo a 96px dal bordo del pannello, largo 474px. L'opacità è su un livello a parte, il testo resta pieno. */
+.wf-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 1185 / 893; }
 .wf-banner__img { grid-column: 1 / -1; grid-row: 1; height: 100%; padding-right: 50%; }
-.wf-banner__panel { grid-column: 2; grid-row: 1; background: var(--ink); color: #fff; display: flex; align-items: center; padding: 30px 26px 30px 96px; }
+.wf-banner__panel { position: relative; grid-column: 2; grid-row: 1; color: #fff; display: flex; align-items: center; padding: 30px 26px 30px 96px; }
+.wf-banner__panel::before { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: .8; }
+.wf-banner__text { position: relative; }
 .wf-banner__text { max-width: 474px; }
 .wf-banner .wf-h2 { margin-bottom: 16px; }
 .wf-banner .wf-btn { margin-top: 16px; }
@@ -442,7 +490,8 @@ body { margin: 0; }
   .wf-tiles { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .wf-media-text { grid-template-columns: 1fr; gap: 32px; }
   .wf-media-text__text { padding-left: 0; }
-  .wf-banner { grid-template-columns: 1fr; }
+  .wf-banner { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .wf-banner__panel::before { opacity: 1; } /* impilato: il pannello non è più sopra l'immagine */
   .wf-banner__img { grid-column: 1; height: 360px; padding-right: 12px; }
   .wf-banner__panel { grid-column: 1; grid-row: 2; padding: 40px 48px; }
   /* Menu ancore tablet/mobile: pulsante SEZIONI + pannello a tendina, CTA sempre visibile */
