@@ -116,6 +116,9 @@
         <h2 class="wf-h2">Affidabilità FANUC, assistenza in Italia</h2>
         <p class="wf-body">Robustezza verificata con test di vita accelerati, supporto e assistenza FANUC in Italia dalla scelta del modello all'avvio, formazione CRX gratuita per il tuo team.</p>
         <span class="wf-center__rule" aria-hidden="true"></span>
+        <ul class="wf-logos" aria-label="Loghi clienti">
+          <li v-for="n in 5" :key="n" class="wf-ph">LOGO CLIENTE</li>
+        </ul>
       </section>
 
       <!-- 7a. FAQ -->
@@ -437,6 +440,8 @@ body { margin: 0; }
 .wf-center { text-align: center; }
 .wf-center .wf-h2, .wf-center .wf-body { margin-inline: auto; }
 .wf-center__rule { display: block; width: 140px; height: 3px; background: var(--line); margin: 32px auto 0; }
+.wf-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 56px; }
+.wf-logos li { height: 80px; font-size: 11px; }
 
 /* FAQ */
 .wf-faq { border-bottom: 1px solid var(--line); }
@@ -547,7 +552,7 @@ body { margin: 0; }
   .wf-banner__panel { padding: var(--pad-box) 16px; }
   .wf-banner .wf-btn { display: block; text-align: center; }
   .wf-form__req { margin-top: -24px; }
-
+  .wf-logos { grid-template-columns: repeat(2, 1fr); }
   .wf-form { flex-direction: column; gap: 16px; }
   .wf-footer { padding: 60px 0 88px; }
   .wf-footer__cols { flex-direction: column; }

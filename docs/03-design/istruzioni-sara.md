@@ -156,3 +156,7 @@
 ## 2026-11-30 · Wireframe: tolti i loghi clienti
 - Fonte: CLIENTE. Sezione Perché FANUC = solo blocco centrato (titolo, testo, filetto), come il componente Drupal 'Costruisci il tuo futuro con FANUC'. Loghi clienti non più richiesti al cliente per questa versione.
 
+
+## 2026-11-30 · Wireframe: loghi clienti ripristinati
+- Fonte: CLIENTE (Sara annulla la richiesta precedente). Loghi clienti di nuovo sotto il blocco centrato di Perché FANUC; restano da ricevere dal cliente.
+
