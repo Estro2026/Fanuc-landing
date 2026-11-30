@@ -152,3 +152,7 @@
 - Segnaposto immagine del banner a croce, esteso sotto il pannello: le diagonali si vedono attraverso l'opacità 0.8.
 - Menu a tendina del form: freccia a 24px dal bordo destro.
 
+
+## 2026-11-30 · Wireframe: tolti i loghi clienti
+- Fonte: CLIENTE. Sezione Perché FANUC = solo blocco centrato (titolo, testo, filetto), come il componente Drupal 'Costruisci il tuo futuro con FANUC'. Loghi clienti non più richiesti al cliente per questa versione.
+
