@@ -160,3 +160,9 @@
 ## 2026-11-30 · Wireframe: loghi clienti ripristinati
 - Fonte: CLIENTE (Sara annulla la richiesta precedente). Loghi clienti di nuovo sotto il blocco centrato di Perché FANUC; restano da ricevere dal cliente.
 
+
+## 2026-11-30 · Wireframe: hero per schermi zoomati
+- Fonte: CLIENTE. Con lo zoom del browser la hero non stava nella viewport, il titolo andava troppo a capo, testo e immagine non erano allineati.
+- Hero: altezza = viewport meno header; H1, lead, spazi e altezza immagine scalano anche sull'altezza dello schermo; immagine e testo centrati tra loro. A 1440x900 i valori restano quelli di fanuc.eu (H1 56, lead 28, immagine 476).
+- Schermi bassi (altezza <= 760px, es. zoom 125%+ su laptop): header compatto (fascia 16 + barra 88, logo 188x42), freccia di scorrimento nascosta.
+- Verificato: 100% (1440x900, 1920x960), 125% (1152x650), 150% (960x540) dentro la viewport; 175% (823x460) supera di circa 30px solo la nota a piè.

@@ -312,6 +312,11 @@ const legal = [
   --line: #cccccc;
   --band: #f2f2f2;
   --ph: #d9d9d9;
+  --strip: 32px;       /* header fanuc.eu @1440: fascia 32 + barra 120, logo 251×56 */
+  --bar: 120px;
+  --logo-w: 251px;
+  --logo-h: 56px;
+  --hero-pad: clamp(16px, 4vh, 48px);
   --pad-box: 70px;     /* padding unico dei contenitori con fondo (form, pannello banner): da fanuc.eu, sezione form */
   --mute: #737373;
   font-family: Arial, sans-serif;
@@ -346,16 +351,21 @@ body { margin: 0; }
 
 /* Header */
 .wf-header { position: relative; z-index: 10; background: #fff; }
-.wf-header__strip { height: 32px; background: var(--accent); }
-.wf-header__bar { height: 120px; display: flex; align-items: center; justify-content: space-between; padding-right: 48px; }
-.wf-header__logo { width: 251px; height: 56px; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(.35); }
+.wf-header__strip { height: var(--strip); background: var(--accent); }
+.wf-header__bar { height: var(--bar); display: flex; align-items: center; justify-content: space-between; padding-right: 48px; }
+.wf-header__logo { width: var(--logo-w); height: var(--logo-h); object-fit: contain; object-position: left center; filter: grayscale(1) brightness(.35); }
 
 /* 1. Hero — 747px a 1440×900 */
-.wf-hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: max(600px, calc(100vh - 153px)); margin-bottom: 84px; }
+/* Hero fluida (zoom del browser / schermi bassi): altezza = viewport meno header, testi e immagine
+   scalano anche sull'altezza, così titolo, testo, CTA e immagine restano nella viewport e allineati.
+   A 1440×900 i valori coincidono con quelli rilevati su fanuc.eu (H1 56/66, lead 28/39.2, immagine 476px). */
+.wf-hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: calc(100svh - var(--strip) - var(--bar)); padding-block: var(--hero-pad); margin-bottom: 84px; }
 .wf-hero__text { padding-left: 120px; padding-right: 52px; }
+.wf-hero .wf-eyebrow { margin-bottom: clamp(12px, 2.7vh, 24px); }
+.wf-hero .wf-h1 { font-size: clamp(28px, min(3.9vw, 6.2vh), 56px); line-height: 1.18; margin-bottom: clamp(16px, 3.6vh, 32px); }
 /* Titoli e testi occupano tutta la colonna fino ai margini (istruzione Sara 2026-11-30) */
-.wf-hero__lead { font-size: 28px; line-height: 39.2px; margin-bottom: 32px; }
-.wf-hero__img { align-self: center; height: 476px; }
+.wf-hero__lead { font-size: clamp(15px, min(1.95vw, 3.1vh), 28px); line-height: 1.4; margin-bottom: clamp(16px, 3.6vh, 32px); }
+.wf-hero__img { align-self: center; height: min(476px, calc(100svh - var(--strip) - var(--bar) - 2 * var(--hero-pad))); }
 .wf-hero__down { position: absolute; left: 50%; bottom: 31px; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; }
 
 /* Barra ancore — 76px */
@@ -513,18 +523,25 @@ body { margin: 0; }
   .wf-anchors__list { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--ink); border-top: 1px solid #595959; padding: 8px 0 16px; }
   .wf-anchors__list.is-open { display: flex; }
   .wf-anchors__list a { display: block; padding: 14px 68px; font-size: 16px; }
-  .wf-hero__lead, .wf-lead { font-size: 22px; line-height: 30.8px; }
-  .wf-h1 { font-size: 40px; line-height: 48px; }
+  .wf-lead { font-size: 22px; line-height: 30.8px; }
+  .wf-hero__text { padding-right: 32px; }
+}
+/* Schermi bassi (zoom 125%+ su laptop): header compatto, freccia di scorrimento nascosta */
+@media (max-height: 760px) and (min-width: 768px) {
+  .wf { --strip: 16px; --bar: 88px; --logo-w: 188px; --logo-h: 42px; }
+  .wf-hero__down { display: none; }
 }
 /* Mobile — fanuc.eu @375: margini 16px, H1 32/40, lead 22/30.8, H3 22/30, testo 18/25.2, logo 127×32 */
 @media (max-width: 767px) {
   .wf-shell { padding-inline: 16px; }
-  .wf-header__strip { height: 16px; }
-  .wf-header__bar { height: 72px; padding-right: 16px; }
-  .wf-header__logo { width: 127px; height: 32px; }
+  .wf { --strip: 16px; --bar: 72px; --logo-w: 127px; --logo-h: 32px; }
+  .wf-header__bar { padding-right: 16px; }
   .wf-header .wf-btn { padding: 10px 16px; font-size: 14px; line-height: 20px; }
-  .wf-hero { grid-template-columns: 1fr; min-height: 0; }
+  .wf-hero { grid-template-columns: 1fr; min-height: 0; padding-block: 0; }
   .wf-hero__img { order: -1; height: auto; aspect-ratio: 375 / 246; }
+  .wf-hero .wf-h1 { font-size: 32px; line-height: 40px; margin-bottom: 32px; }
+  .wf-hero__lead { font-size: 22px; line-height: 30.8px; margin-bottom: 32px; }
+  .wf-hero .wf-eyebrow { margin-bottom: 24px; }
   .wf-hero__text { padding: 32px 16px 0; max-width: none; }
   .wf-hero__text .wf-btn { display: block; text-align: center; }  .wf-hero__down { display: none; }
   .wf-h1 { font-size: 32px; line-height: 40px; }
