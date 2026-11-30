@@ -326,7 +326,7 @@ body { margin: 0; }
 /* Tipografia (desktop) */
 .wf-eyebrow { font-size: 14px; line-height: 20px; font-weight: 700; text-transform: uppercase; margin-bottom: 24px; }
 .wf-h1 { font-size: 56px; line-height: 66px; font-weight: 700; margin-bottom: 32px; }
-.wf-h2 { font-size: 42px; line-height: 52px; font-weight: 700; margin-bottom: 32px; max-width: 820px; }
+.wf-h2 { font-size: 42px; line-height: 52px; font-weight: 700; margin-bottom: 32px; }
 .wf-h3 { font-size: 32px; line-height: 40px; font-weight: 700; margin-bottom: 16px; }
 .wf-h4 { font-size: 28px; line-height: 39.2px; font-weight: 400; margin: 20px 0 12px; }
 .wf-body { font-size: 20px; line-height: 28px; }
@@ -352,7 +352,7 @@ body { margin: 0; }
 /* 1. Hero — 747px a 1440×900 */
 .wf-hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: max(600px, calc(100vh - 153px)); margin-bottom: 84px; }
 .wf-hero__text { padding-left: 120px; padding-right: 52px; }
-.wf-hero__text .wf-h1, .wf-hero__lead { max-width: 540px; }
+/* Titoli e testi occupano tutta la colonna fino ai margini (istruzione Sara 2026-11-30) */
 .wf-hero__lead { font-size: 28px; line-height: 39.2px; margin-bottom: 32px; }
 .wf-hero__img { align-self: center; height: 476px; }
 .wf-hero__down { position: absolute; left: 50%; bottom: 31px; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; }
@@ -409,7 +409,7 @@ body { margin: 0; }
 .wf-carousel__dot.is-active::before { height: 6px; background: var(--ink); }
 
 /* 4 · Griglia applicazioni: 3 colonne, tessere 379×112, gap 32px, padding 0 16 0 15, immagine 120×80, etichetta 16/22 bold maiuscola, angolo tagliato */
-.wf-intro { margin: -16px 0 32px; max-width: 820px; }
+.wf-intro { margin: -16px 0 32px; }
 .wf-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .wf-tile { display: flex; align-items: center; height: 112px; padding: 0 16px 0 15px; background: var(--accent); clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); }
 .wf-tile__img { flex: 0 0 120px; height: 80px; padding: 0; font-size: 11px; background: #a6a6a6; color: #fff; }
@@ -422,14 +422,14 @@ body { margin: 0; }
 .wf-banner__panel { position: relative; grid-column: 2; grid-row: 1; color: #fff; display: flex; align-items: center; padding: 30px 26px 30px 96px; }
 .wf-banner__panel::before { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: .8; }
 .wf-banner__text { position: relative; }
-.wf-banner__text { max-width: 474px; }
+.wf-banner__text { width: 100%; }
 .wf-banner .wf-h2 { margin-bottom: 16px; }
 .wf-banner .wf-btn { margin-top: 16px; }
 .wf-banner .wf-footnote { color: #bfbfbf; }
 
 /* 6 · Blocco centrato ("Costruisci il tuo futuro con FANUC") */
 .wf-center { text-align: center; }
-.wf-center .wf-h2, .wf-center .wf-body { max-width: 820px; margin-inline: auto; }
+.wf-center .wf-h2, .wf-center .wf-body { margin-inline: auto; }
 .wf-center__rule { display: block; width: 140px; height: 3px; background: var(--line); margin: 32px auto 0; }
 .wf-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 56px; }
 .wf-logos li { height: 80px; font-size: 11px; }
@@ -440,7 +440,7 @@ body { margin: 0; }
 .wf-faq summary::-webkit-details-marker { display: none; }
 .wf-faq summary::after { content: '+'; font-size: 28px; }
 .wf-faq[open] summary::after { content: '–'; }
-.wf-faq .wf-body { padding-bottom: 24px; max-width: 820px; }
+.wf-faq .wf-body { padding-bottom: 24px; }
 
 /* Form — sezione 70px sopra, H2 42/52 mb32, intro 18/25.2, gruppi 22/30 mb32, colonne 563 (gap 5%), campi 60px, passo 107px */
 .wf-form-section { background: var(--band); padding: 70px 0 70px; }

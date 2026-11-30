@@ -142,3 +142,7 @@
 - Carosello benefit: come il carosello Drupal di serie-crx. All'inizio solo freccia "Avanti"; "Precedente" compare dopo aver avanzato; "Avanti" sparisce all'ultima card. Cerchio 40px a cavallo del bordo del contenuto, chevron sottile 20x13, centrato sull'altezza delle card. Sotto, barra a segmenti (attivo 6px, inattivi 2px), 64px dalle card. Su mobile solo swipe e barra.
 - Banner iperammortamento: come "Dispositivi CRX" @1440, dentro i margini 1185x893; pannello #06161F (nel wireframe grigio scuro) con opacity 0.8 su un livello separato, testo pieno. Su tablet/mobile, impilato, il pannello è pieno.
 - Nota: sul mockup la regola brand vieta l'opacità; qui segue il componente Drupal su indicazione di Sara.
+
+## 2026-11-30 · Wireframe: titoli e testi fino ai margini
+- Fonte: CLIENTE. Tolti i limiti di larghezza (820px su H2, intro, blocco centrato, FAQ; 540px in hero; 474px nel banner): titoli e testi occupano tutta la larghezza disponibile fino ai margini della pagina o della propria colonna.
+
