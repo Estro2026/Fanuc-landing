@@ -40,85 +40,71 @@
         </div>
       </nav>
 
-      <!-- 2. PROBLEMA PMI — 3 card icona 172px -->
+      <!-- 2. PROBLEMA PMI — componente Drupal "Ti presentiamo la serie CRX": video 16:9 a sinistra con play 60px, testo a destra (pad 40px, H 32/40, testo 20/28) -->
       <section id="problema" class="wf-module wf-shell">
-        <h2 class="wf-h2">Automatizzare una PMI non deve essere complicato</h2>
-        <ul class="wf-grid3">
-          <li v-for="p in problems" :key="p.t" class="wf-icard">
-            <span class="wf-ph wf-icard__icon">PITTOGRAMMA</span>
-            <h3 class="wf-h4">{{ p.t }}</h3>
-            <p class="wf-body">{{ p.c }}</p>
-          </li>
-        </ul>
-        <p class="wf-lead wf-after">Con CRX automatizzi un passo alla volta, partendo dal compito che ti pesa di più.</p>
-      </section>
-
-      <!-- 3. 8 BENEFIT — card 384px con mini video 384×256 -->
-      <section id="vantaggi" class="wf-module wf-shell">
-        <h2 class="wf-h2">Non tutti i cobot sono uguali: 8 motivi per scegliere CRX</h2>
-        <ul class="wf-grid3">
-          <li v-for="b in benefits" :key="b.t" class="wf-pcard">
-            <div class="wf-ph wf-pcard__media">▶ MINI VIDEO · {{ b.v }}</div>
-            <div class="wf-pcard__body">
-              <h3 class="wf-h4">{{ b.t }}</h3>
-              <p class="wf-body">{{ b.c }}</p>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <!-- 4. APPLICAZIONI — griglia 2 colonne, immagini 580×386, testo rientrato 32px -->
-      <section id="applicazioni" class="wf-module wf-shell">
-        <h2 class="wf-h2">Cobot per handling, saldatura e pallettizzazione</h2>
-        <ul class="wf-grid2">
-          <li v-for="a in apps" :key="a.t" class="wf-acard">
-            <div class="wf-ph wf-acard__img">IMMAGINE · {{ a.img }}</div>
-            <div class="wf-acard__text">
-              <h3 class="wf-h3">{{ a.t }}</h3>
-              <p class="wf-body">{{ a.c }}</p>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <!-- 5. IPERAMMORTAMENTO — testo 503px + immagine 593×333 -->
-      <section id="incentivi" class="wf-module">
-        <div class="wf-split">
-          <div class="wf-split__text">
-            <h2 class="wf-h3">Iperammortamento 2026: CRX può rientrarci</h2>
-            <p class="wf-body"><strong>Cos'è.</strong> Un incentivo fiscale che aumenta il valore ammortizzabile dei beni strumentali per l'industria digitale.</p>
-            <p class="wf-body"><strong>Perché CRX.</strong> I robot collaborativi sono tra i prodotti FANUC indicati per l'incentivo.</p>
-            <p class="wf-body"><strong>Cosa serve in pratica:</strong></p>
-            <ol class="wf-steps">
-              <li>Scegli il modello con un esperto FANUC.</li>
-              <li>Verifica i requisiti con il tuo consulente fiscale.</li>
-              <li>Collega il robot ai sistemi aziendali e conserva la documentazione.</li>
-            </ol>
-            <a href="#contatto" class="wf-btn wf-btn--light">Scopri se la tua azienda può accedere</a>
-            <p class="wf-footnote">Aliquote e requisiti da verificare sulla normativa in vigore prima della pubblicazione. Non è consulenza fiscale.</p>
+        <div class="wf-media-text">
+          <div class="wf-ph wf-media-text__media">
+            VIDEO · presentazione serie CRX
+            <span class="wf-play" aria-hidden="true">▶</span>
           </div>
-          <div class="wf-ph wf-split__img">IMMAGINE · CRX in linea interconnessa</div>
+          <div class="wf-media-text__text">
+            <h2 class="wf-h3">Automatizzare una PMI non deve essere complicato</h2>
+            <ul class="wf-points">
+              <li v-for="p in problems" :key="p.t"><strong>{{ p.t }}.</strong> {{ p.c }}</li>
+            </ul>
+            <p class="wf-body">Con CRX automatizzi un passo alla volta, partendo dal compito che ti pesa di più.</p>
+          </div>
         </div>
       </section>
 
-      <!-- 6. PERCHÉ FANUC — 3 card + testimonianza + loghi -->
-      <section id="perche-fanuc" class="wf-module wf-shell">
-        <h2 class="wf-h2">Perché FANUC</h2>
-        <ul class="wf-grid3">
-          <li v-for="w in why" :key="w.t" class="wf-icard">
-            <span class="wf-ph wf-icard__icon">PITTOGRAMMA</span>
-            <h3 class="wf-h4">{{ w.t }}</h3>
-            <p class="wf-body">{{ w.c }}</p>
+      <!-- 3. 8 BENEFIT — componente Drupal "Vantaggi per la tua azienda": carosello, card 384px (passo 410), media 172px, titolo 28/39.2 centrato, freccia 40px -->
+      <section id="vantaggi" class="wf-module wf-shell wf-carousel">
+        <h2 class="wf-h2 wf-h2--carousel">Non tutti i cobot sono uguali: 8 motivi per scegliere CRX</h2>
+        <div class="wf-carousel__viewport">
+          <ul ref="track" class="wf-carousel__track">
+            <li v-for="b in benefits" :key="b.t" class="wf-vcard">
+              <span class="wf-ph wf-vcard__media">▶ MINI VIDEO<br>{{ b.v }}</span>
+              <h3 class="wf-h4">{{ b.t }}</h3>
+              <p class="wf-vcard__text">{{ b.c }}</p>
+            </li>
+          </ul>
+          <button type="button" class="wf-carousel__arrow wf-carousel__arrow--prev" aria-label="Vantaggi precedenti" @click="slide(-1)">‹</button>
+          <button type="button" class="wf-carousel__arrow" aria-label="Vantaggi successivi" @click="slide(1)">›</button>
+        </div>
+      </section>
+
+      <!-- 4. APPLICAZIONI — componente Drupal griglia applicazioni: 3 colonne, tessere 379×112, gap 32px, immagine 120×80, etichetta 16/22 bold -->
+      <section id="applicazioni" class="wf-module wf-shell">
+        <h2 class="wf-h2">Cobot per handling, saldatura e pallettizzazione</h2>
+        <p class="wf-body wf-intro">Carico e scarico CNC, saldatura, pallettizzazione a fine linea: CRX lavora nei settori dove servono flessibilità e piccoli lotti.</p>
+        <ul class="wf-tiles">
+          <li v-for="a in apps" :key="a.t" class="wf-tile">
+            <span class="wf-ph wf-tile__img">IMG</span>
+            <span class="wf-tile__label">{{ a.t }}</span>
           </li>
         </ul>
-        <figure id="testimonianza" class="wf-quote">
-          <div class="wf-ph wf-quote__img">FOTO · Bonvicini Carpenteria</div>
-          <div class="wf-quote__text">
-            <blockquote class="wf-h3">«Grazie a una semplice programmazione, è bastata un'ora per preparare il nostro CRX-10iA/L alla saldatura.»</blockquote>
-            <figcaption class="wf-body">Alessandro Bonvicini, Bonvicini Carpenteria S.r.l. · Verona</figcaption>
-            <a class="wf-link" href="https://www.fanuc.eu/it-it/casi-di-studio/il-cobot-crx-di-fanuc-aumenta-la-flessibilita-della-produzione" target="_blank" rel="noopener noreferrer">LEGGI IL CASO</a>
+      </section>
+
+      <!-- 5. IPERAMMORTAMENTO — componente Drupal "Dispositivi CRX": immagine al vivo, pannello scuro sulla metà destra, H2 42/52, testo 20/28 largo 474px, CTA -->
+      <section id="incentivi" class="wf-module wf-banner">
+        <div class="wf-ph wf-banner__img">IMMAGINE · CRX in linea interconnessa</div>
+        <div class="wf-banner__panel">
+          <div class="wf-banner__text">
+            <h2 class="wf-h2">Iperammortamento 2026: CRX può rientrarci</h2>
+            <p class="wf-body"><strong>Cos'è.</strong> Un incentivo fiscale che aumenta il valore ammortizzabile dei beni strumentali per l'industria digitale.</p>
+            <p class="wf-body"><strong>Perché CRX.</strong> I robot collaborativi sono tra i prodotti FANUC indicati per l'incentivo.</p>
+            <p class="wf-body"><strong>Cosa serve:</strong> scegliere il modello con un esperto, verificare i requisiti con il consulente fiscale, collegare il robot ai sistemi aziendali.</p>
+            <a href="#contatto" class="wf-btn wf-btn--light">Scopri se la tua azienda può accedere</a>
+            <p class="wf-footnote">Aliquote e requisiti da verificare sulla normativa in vigore prima della pubblicazione. Non è consulenza fiscale.</p>
           </div>
-        </figure>
+        </div>
+      </section>
+
+      <!-- 6. PERCHÉ FANUC — componente Drupal "Costruisci il tuo futuro con FANUC": titolo e testo centrati, filetto -->
+      <section id="perche-fanuc" class="wf-module wf-shell wf-center">
+        <h2 class="wf-h2">Affidabilità FANUC, assistenza in Italia</h2>
+        <p class="wf-body">Robustezza verificata con test di vita accelerati, supporto e assistenza FANUC in Italia dalla scelta del modello all'avvio, formazione CRX gratuita per il tuo team.</p>
+        <span class="wf-center__rule" aria-hidden="true"></span>
         <ul class="wf-logos" aria-label="Loghi clienti">
           <li v-for="n in 5" :key="n" class="wf-ph">LOGO CLIENTE</li>
         </ul>
@@ -133,24 +119,41 @@
         </details>
       </section>
 
-      <!-- 7b. FORM BREVE — fanuc.eu: padding 70px, H2 42/52, 2 colonne 563px, campi 60px -->
+      <!-- 7b. FORM — componente Drupal "Contattaci": 2 colonne 563px, campi 60px con etichetta sul bordo, select, prefisso telefono, textarea -->
       <section id="contatto" class="wf-form-section">
         <div class="wf-shell">
           <h2 class="wf-h2 wf-h2--form">Parla con un esperto</h2>
           <p class="wf-form__intro">Lasciati consigliare sulla soluzione CRX più adatta alla tua produzione.</p>
           <form class="wf-form" @submit.prevent>
             <div class="wf-form__col">
-              <p class="wf-form__group">Informazioni sul contatto</p>
-              <div class="wf-field"><label for="f-nome">Nome*</label><input id="f-nome" required /></div>
-              <div class="wf-field"><label for="f-cognome">Cognome*</label><input id="f-cognome" required /></div>
-              <div class="wf-field"><label for="f-email">E-mail*</label><input id="f-email" type="email" required /></div>
+              <p class="wf-form__group">Informazioni personali</p>
+              <div class="wf-field"><label for="f-nome">Nome *</label><input id="f-nome" required /></div>
+              <div class="wf-field"><label for="f-cognome">Cognome *</label><input id="f-cognome" required /></div>
+              <div class="wf-field"><label for="f-email">E-mail *</label><input id="f-email" type="email" required /></div>
+              <div class="wf-field"><label for="f-paese">Paese *</label>
+                <select id="f-paese" required><option>Italia</option></select>
+              </div>
+              <div class="wf-field wf-field--tel"><label for="f-tel">Numero di telefono *</label>
+                <span class="wf-field__prefix" aria-hidden="true">IT +39</span><input id="f-tel" type="tel" required />
+              </div>
             </div>
             <div class="wf-form__col">
               <p class="wf-form__group">Informazioni commerciali</p>
-              <div class="wf-field"><label for="f-azienda">Azienda*</label><input id="f-azienda" required /></div>
-              <div class="wf-field"><label for="f-tel">Telefono</label><input id="f-tel" type="tel" /></div>
+              <div class="wf-field"><label for="f-richiesta">Seleziona la tua richiesta *</label>
+                <select id="f-richiesta" required>
+                  <option value="">—</option>
+                  <option>Valutare CRX per la mia produzione</option>
+                  <option>Richiedere un preventivo</option>
+                  <option>Iperammortamento 2026</option>
+                  <option>Vedere una demo</option>
+                </select>
+              </div>
+              <div class="wf-field"><label for="f-azienda">Azienda *</label><input id="f-azienda" required /></div>
+              <div class="wf-field"><label for="f-titolo">Titolo</label><input id="f-titolo" /></div>
+              <div class="wf-field"><label for="f-interesse">Specificare il proprio interesse *</label><textarea id="f-interesse" rows="4" required></textarea></div>
+              <p class="wf-form__req">*Campi obbligatori</p>
               <label class="wf-check"><input type="checkbox" required /> <span>Accetto la <a href="https://www.fanuc.eu/it-it/informativa-sulla-privacy-e-sui-cookie" target="_blank" rel="noopener noreferrer">PRIVACY E COOKIE POLICY</a> *</span></label>
-              <label class="wf-check"><input type="checkbox" /> <span>Sono interessato a ricevere aggiornamenti da FANUC sull'automazione di fabbrica.</span></label>
+              <label class="wf-check"><input type="checkbox" /> <span>Sono interessato a ricevere aggiornamenti da FANUC sull'automazione di fabbrica. Autorizzo FANUC a inviarmi e-mail pertinenti al mio interesse.</span></label>
               <button class="wf-btn wf-btn--dark">Invia</button>
             </div>
           </form>
@@ -189,6 +192,12 @@
 import { ref } from 'vue'
 
 const navOpen = ref(false)
+
+// Carosello vantaggi: scorre di una card (384px + 26px di gap)
+const track = ref<HTMLElement | null>(null)
+function slide(dir: number) {
+  track.value?.scrollBy({ left: dir * 410, behavior: 'smooth' })
+}
 const anchors = [
   ['VANTAGGI', '#vantaggi'],
   ['APPLICAZIONI', '#applicazioni'],
@@ -215,17 +224,14 @@ const benefits = [
   { t: 'EOAT facili da collegare', c: 'Pinze, accessori e plug-in approvati FANUC, pronti da integrare.', v: 'pinza Schmalz' },
 ]
 
+// Settori e applicazioni da fanuc.eu/it-it/serie-crx (RICERCA)
 const apps = [
-  { t: 'Metalmeccanica', c: 'Robot per carico e scarico CNC e cobot per saldatura: più ore macchina, anche nei turni non presidiati.', img: 'CRX su macchina utensile' },
-  { t: 'Food & Beverage', c: 'Movimentazione e confezionamento con i modelli Food.', img: 'CRX Food' },
-  { t: 'Logistica e packaging', c: 'Pallettizzazione con cobot a fine linea, anche per piccoli lotti misti. Meno carichi manuali.', img: 'CRX-20iA/L pallettizzazione' },
-  { t: 'Elettronica e assemblaggio', c: 'Assemblaggio e ispezione visiva con iRVision.', img: 'CRX con iRVision' },
-]
-
-const why = [
-  { t: 'Affidabilità comprovata', c: 'Robustezza verificata con test di vita accelerati.' },
-  { t: 'Assistenza in Italia', c: 'Supporto e assistenza FANUC in Italia, dalla scelta del modello all\'avvio.' },
-  { t: 'Formazione gratuita', c: 'Video e-learning CRX gratuiti per il tuo team.' },
+  { t: 'Metalmeccanica' },
+  { t: 'Food & Beverage' },
+  { t: 'Logistica e packaging' },
+  { t: 'Elettronica' },
+  { t: 'Automotive' },
+  { t: 'Medicale' },
 ]
 
 const faq = [
@@ -242,7 +248,7 @@ const E = 'https://www.fanuc.eu/it-it/'
 // Footer: stessa struttura di fanuc.eu, ma le colonne portano alle sezioni della landing (nessuna uscita).
 const footerCols = [
   { t: 'SERIE CRX', l: [['LE SFIDE DELLE PMI', '#problema'], ['8 VANTAGGI', '#vantaggi']] },
-  { t: 'SOLUZIONI', l: [['APPLICAZIONI PER SETTORE', '#applicazioni'], ['CASO DI SUCCESSO', '#testimonianza']] },
+  { t: 'SOLUZIONI', l: [['APPLICAZIONI PER SETTORE', '#applicazioni']] },
   { t: 'INCENTIVI', l: [['IPERAMMORTAMENTO 2026', '#incentivi']] },
   { t: 'SUPPORTO', l: [['PERCHÉ FANUC', '#perche-fanuc'], ['DOMANDE FREQUENTI', '#faq']] },
   { t: 'CONTATTI', l: [['PARLA CON UN ESPERTO', '#contatto']] },
@@ -336,36 +342,47 @@ body { margin: 0; }
 .wf-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .wf-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 26px; }
 
-/* Card icona — 384px, padding 32/20/36, icona 172px */
-.wf-icard { background: var(--band); padding: 32px 20px 36px; }
-.wf-icard__icon { width: 172px; height: 172px; margin: 0 auto; font-size: 11px; }
+/* 2 · Media + testo ("Ti presentiamo la serie CRX"): media 16:9 (697×392 su fanuc.eu), testo con 40px a sinistra, play 60px tondo */
+.wf-media-text { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.wf-media-text__media { position: relative; aspect-ratio: 16 / 9; }
+.wf-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.wf-media-text__text { padding-left: 40px; }
+.wf-points { margin-bottom: 16px; }
+.wf-points li { position: relative; padding-left: 20px; font-size: 20px; line-height: 28px; margin-bottom: 12px; }
+.wf-points li::before { content: ''; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; background: var(--ink); }
 
-/* Card prodotto/benefit — media 384×256, testo rientrato 16px */
-.wf-pcard { background: var(--band); }
-.wf-pcard__media { aspect-ratio: 3 / 2; font-weight: 700; }
-.wf-pcard__body { padding: 0 16px 24px; }
-.wf-pcard .wf-h4 { margin-top: 8px; margin-bottom: 16px; }
+/* 3 · Carosello ("Vantaggi per la tua azienda"): H2 mb64, card 384px passo 410 (gap 26), padding 32/20/36, media 172px, H4 28/39.2 centrato, freccia 40px */
+.wf-h2--carousel { margin-bottom: 64px; }
+.wf-carousel__viewport { position: relative; margin-right: -120px; }
+.wf-carousel__track { display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: 120px; }
+.wf-carousel__track::-webkit-scrollbar { display: none; }
+.wf-vcard { flex: 0 0 384px; scroll-snap-align: start; padding: 32px 20px 36px; text-align: center; background: var(--band); }
+.wf-vcard__media { width: 172px; height: 172px; margin: 0 auto; font-size: 11px; font-weight: 700; }
+.wf-vcard .wf-h4 { margin: 20px 0; }
+.wf-vcard__text { font-size: 16px; line-height: 24px; }
+.wf-carousel__arrow { position: absolute; top: 236px; right: 100px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.wf-carousel__arrow--prev { right: auto; left: -20px; }
 
-/* Applicazioni — immagini 580×386, testo 516px rientrato 32px */
-.wf-acard__img { aspect-ratio: 580 / 386; }
-.wf-acard__text { padding: 32px 32px 0; }
+/* 4 · Griglia applicazioni: 3 colonne, tessere 379×112, gap 32px, padding 0 16 0 15, immagine 120×80, etichetta 16/22 bold maiuscola, angolo tagliato */
+.wf-intro { margin: -16px 0 32px; max-width: 820px; }
+.wf-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.wf-tile { display: flex; align-items: center; height: 112px; padding: 0 16px 0 15px; background: var(--accent); clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); }
+.wf-tile__img { flex: 0 0 120px; height: 80px; padding: 0; font-size: 11px; background: #a6a6a6; color: #fff; }
+.wf-tile__label { margin-left: 16px; font-size: 16px; line-height: 22px; font-weight: 700; text-transform: uppercase; }
 
-/* Split — stessa regola della hero: testo 540px dal margine 120px, immagine 713×476 al vivo a destra, centrate in verticale */
-.wf-split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-.wf-split__text { padding-left: 120px; padding-right: 52px; }
-.wf-split__text > * { max-width: 540px; }
-.wf-split__img { height: 476px; }
-.wf-split .wf-btn { margin-top: 32px; }
-.wf-steps { counter-reset: s; margin-top: 12px; }
-.wf-steps li { counter-increment: s; position: relative; padding-left: 40px; font-size: 20px; line-height: 28px; margin-bottom: 12px; }
-.wf-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+/* 5 · Banner ("Dispositivi CRX"): immagine al vivo, pannello scuro sulla metà destra, testo largo 474px a 96px dal bordo del pannello */
+.wf-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 620px; }
+.wf-banner__img { grid-column: 1 / -1; grid-row: 1; height: 100%; padding-right: 50%; }
+.wf-banner__panel { grid-column: 2; grid-row: 1; background: var(--ink); color: #fff; display: flex; align-items: center; padding: 30px 26px 30px 96px; }
+.wf-banner__text { max-width: 474px; }
+.wf-banner .wf-h2 { margin-bottom: 16px; }
+.wf-banner .wf-btn { margin-top: 16px; }
+.wf-banner .wf-footnote { color: #bfbfbf; }
 
-/* Testimonianza */
-.wf-quote { display: grid; grid-template-columns: 580px 1fr; gap: 26px; margin-top: 56px; align-items: center; }
-.wf-quote__img { aspect-ratio: 580 / 386; }
-.wf-quote__text { padding: 0 32px; }
-.wf-quote blockquote { font-weight: 400; }
-.wf-quote .wf-link { display: inline-block; margin-top: 24px; }
+/* 6 · Blocco centrato ("Costruisci il tuo futuro con FANUC") */
+.wf-center { text-align: center; }
+.wf-center .wf-h2, .wf-center .wf-body { max-width: 820px; margin-inline: auto; }
+.wf-center__rule { display: block; width: 140px; height: 3px; background: var(--line); margin: 32px auto 0; }
 .wf-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 56px; }
 .wf-logos li { height: 80px; font-size: 11px; }
 
@@ -385,8 +402,14 @@ body { margin: 0; }
 .wf-form__group { font-size: 22px; line-height: 30px; margin-bottom: 32px; }
 .wf-field { position: relative; margin-bottom: 47px; }
 .wf-field label { position: absolute; top: -14px; left: 25px; background: var(--band); padding: 0 8px; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; }
-.wf-field input { display: block; width: 100%; height: 60px; background: #fff; border: 1px solid var(--line); padding: 0 0 0 33px; font: 500 16px/20px Arial, sans-serif; color: var(--ink); border-radius: 0; }
-.wf-field input:focus { outline: 2px solid var(--ink); outline-offset: -2px; }
+.wf-field input, .wf-field select, .wf-field textarea { display: block; width: 100%; height: 60px; background: #fff; border: 1px solid var(--line); padding: 0 0 0 33px; font: 500 16px/20px Arial, sans-serif; color: var(--ink); border-radius: 0; }
+.wf-field textarea { height: 140px; padding: 20px 16px 0 33px; resize: vertical; }
+.wf-field input:focus, .wf-field select:focus, .wf-field textarea:focus { outline: 2px solid var(--ink); outline-offset: -2px; }
+.wf-field label { z-index: 1; }
+.wf-field--tel { display: flex; }
+.wf-field__prefix { flex: 0 0 auto; display: flex; align-items: center; padding: 0 12px 0 33px; height: 60px; background: #fff; border: 1px solid var(--line); border-right: 0; font-size: 14px; font-weight: 700; }
+.wf-field--tel input { padding-left: 8px; }
+.wf-form__req { font-size: 12px; line-height: 16px; margin: -31px 0 24px; }
 .wf-check { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 24px; margin-bottom: 24px; }
 .wf-check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--ink); flex-shrink: 0; }
 .wf-check a { color: var(--ink); font-weight: 700; text-decoration: none; }
@@ -409,12 +432,19 @@ body { margin: 0; }
   .wf-shell { padding-inline: 48px; }
   .wf-hero__text { padding-left: 48px; }
   .wf-anchors__bar { padding: 0 50px 0 68px; }
-  .wf-split__text { padding-left: 48px; }
-  .wf-quote { grid-template-columns: 1fr 1fr; }
+  .wf-carousel__viewport { margin-right: -48px; }
+  .wf-carousel__track { padding-right: 48px; }
+  .wf-carousel__arrow { right: 28px; }
+  .wf-banner__panel { padding-left: 48px; }
 }
 /* Tablet */
 @media (max-width: 1023px) {
-  .wf-grid3 { grid-template-columns: repeat(2, 1fr); }
+  .wf-tiles { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .wf-media-text { grid-template-columns: 1fr; gap: 32px; }
+  .wf-media-text__text { padding-left: 0; }
+  .wf-banner { grid-template-columns: 1fr; }
+  .wf-banner__img { grid-column: 1; height: 360px; padding-right: 12px; }
+  .wf-banner__panel { grid-column: 1; grid-row: 2; padding: 40px 48px; }
   /* Menu ancore tablet/mobile: pulsante SEZIONI + pannello a tendina, CTA sempre visibile */
   .wf-anchors__bar { position: relative; gap: 16px; }
   .wf-anchors__toggle { display: inline-flex; }
@@ -439,18 +469,26 @@ body { margin: 0; }
   .wf-h2 { font-size: 28px; line-height: 36px; margin-bottom: 24px; }
   .wf-h3 { font-size: 22px; line-height: 30px; font-weight: 500; }
   .wf-h4 { font-size: 22px; line-height: 30.8px; }
-  .wf-body, .wf-steps li { font-size: 18px; line-height: 25.2px; }
+  .wf-body, .wf-points li { font-size: 18px; line-height: 25.2px; }
   .wf-hero__lead, .wf-lead { font-size: 22px; line-height: 30.8px; }
   .wf-module, .wf-hero, .wf-anchors { margin-bottom: 56px; }
   .wf-anchors__bar { height: 56px; padding: 0 16px; }
   .wf-anchors__list a { padding: 14px 16px; }
   .wf-anchors__bar .wf-btn { padding: 10px 16px; font-size: 14px; line-height: 20px; }
-  .wf-grid3, .wf-grid2, .wf-split, .wf-quote { grid-template-columns: 1fr; }
-  .wf-grid2 { gap: 32px; }
-  .wf-acard__text, .wf-quote__text { padding: 20px 0 0; }
-  .wf-split .wf-btn { display: block; text-align: center; }
-  .wf-split__img { order: -1; height: auto; aspect-ratio: 375 / 246; }
-  .wf-split__text { padding: 32px 16px 0; }
+  .wf-media-text { margin-inline: -16px; }
+  .wf-media-text__text { padding: 0 16px; }
+  .wf-h2--carousel { margin-bottom: 32px; }
+  .wf-carousel__viewport { margin-right: -16px; }
+  .wf-carousel__track { padding-right: 16px; gap: 16px; }
+  .wf-vcard { flex-basis: 286px; }
+  .wf-carousel__arrow { display: none; }
+  .wf-tiles { grid-template-columns: 1fr; gap: 16px; }
+  .wf-tile { height: 96px; }
+  .wf-tile__img { flex-basis: 96px; height: 64px; }
+  .wf-banner__img { height: 246px; }
+  .wf-banner__panel { padding: 32px 16px; }
+  .wf-banner .wf-btn { display: block; text-align: center; }
+  .wf-form__req { margin-top: -24px; }
   .wf-logos { grid-template-columns: repeat(2, 1fr); }
   .wf-form { flex-direction: column; gap: 16px; }
   .wf-form-section { padding: 56px 0; }

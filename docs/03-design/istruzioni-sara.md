@@ -126,3 +126,13 @@
 - Fonte: CLIENTE. Tolto 'Oppure richiedi una demo': in hero resta solo 'Parla con un esperto'.
 - Menu ancore sotto 1024px: pulsante SEZIONI che apre un pannello a tendina con le voci, CTA Contattaci sempre visibile; si chiude scegliendo una voce. Desktop invariato.
 
+
+## 2026-11-30 · Wireframe: sezioni con i componenti Drupal di fanuc.eu
+- Fonte: CLIENTE (Sara ha indicato un componente Drupal per ogni sezione). Copy: PROPOSTA.
+- 1 Hero: invariata (componente ROBOSHOT Plast).
+- 2 Problema PMI: componente "Ti presentiamo la serie CRX" (video 16:9 con play a sinistra, testo a destra con 3 punti).
+- 3 Benefit: carosello "Vantaggi per la tua azienda" (card 384px, passo 410, media 172px, titolo centrato, frecce). Nello slot media: mini video al posto del pittogramma.
+- 4 Applicazioni: griglia a tessere (3 colonne, 112px di altezza, immagine 120x80, gap 32px) con 6 settori da serie-crx. Senza "Vedi tutti" (porterebbe fuori dalla landing).
+- 5 Iperammortamento: banner "Dispositivi CRX" (immagine al vivo, pannello scuro a destra, testo 474px, CTA).
+- 6 Perché FANUC: blocco centrato "Costruisci il tuo futuro con FANUC" + loghi. Testimonianza Bonvicini tolta.
+- 7 Form: componente "Contattaci" completo (Paese, telefono con prefisso, tipo di richiesta, titolo, interesse, campi obbligatori).
