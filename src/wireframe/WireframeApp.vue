@@ -312,6 +312,7 @@ const legal = [
   --line: #cccccc;
   --band: #f2f2f2;
   --ph: #d9d9d9;
+  --pad-box: 70px;     /* padding unico dei contenitori con fondo (form, pannello banner): da fanuc.eu, sezione form */
   --mute: #737373;
   font-family: Arial, sans-serif;
   font-weight: 400;
@@ -417,9 +418,17 @@ body { margin: 0; }
 
 /* 5 · Banner ("Dispositivi CRX", fanuc.eu @1440): dentro i margini (1185×893), pannello #06161F con opacity .8 sulla metà destra,
    testo a 96px dal bordo del pannello, largo 474px. L'opacità è su un livello a parte, il testo resta pieno. */
-.wf-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 1185 / 893; }
-.wf-banner__img { grid-column: 1 / -1; grid-row: 1; height: 100%; padding-right: 50%; }
-.wf-banner__panel { position: relative; grid-column: 2; grid-row: 1; color: #fff; display: flex; align-items: center; padding: 30px 26px 30px 96px; }
+/* Altezza data dal contenuto + padding uniforme (--pad-box), non più dal formato 1185×893 */
+.wf-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+/* Segnaposto immagine "a croce" esteso sotto il pannello: le diagonali si vedono attraverso l'opacità .8 */
+.wf-banner__img {
+  grid-column: 1 / -1; grid-row: 1; height: 100%; padding-right: 50%;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1.5px), #8c8c8c calc(50% - 1.5px), #8c8c8c calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1.5px), #8c8c8c calc(50% - 1.5px), #8c8c8c calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    var(--ph);
+}
+.wf-banner__panel { position: relative; grid-column: 2; grid-row: 1; color: #fff; display: flex; align-items: center; padding: var(--pad-box); }
 .wf-banner__panel::before { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: .8; }
 .wf-banner__text { position: relative; }
 .wf-banner__text { width: 100%; }
@@ -443,7 +452,7 @@ body { margin: 0; }
 .wf-faq .wf-body { padding-bottom: 24px; }
 
 /* Form — sezione 70px sopra, H2 42/52 mb32, intro 18/25.2, gruppi 22/30 mb32, colonne 563 (gap 5%), campi 60px, passo 107px */
-.wf-form-section { background: var(--band); padding: 70px 0 70px; }
+.wf-form-section { background: var(--band); padding: var(--pad-box) 0; }
 .wf-form__intro { font-size: 18px; line-height: 25.2px; margin-bottom: 32px; }
 .wf-form { display: flex; gap: 5%; }
 .wf-form__col { flex: 1; display: flex; flex-direction: column; }
@@ -452,6 +461,11 @@ body { margin: 0; }
 .wf-field label { position: absolute; top: -14px; left: 25px; background: var(--band); padding: 0 8px; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; }
 .wf-field input, .wf-field select, .wf-field textarea { display: block; width: 100%; height: 60px; background: #fff; border: 1px solid var(--line); padding: 0 0 0 33px; font: 500 16px/20px Arial, sans-serif; color: var(--ink); border-radius: 0; }
 .wf-field textarea { height: 140px; padding: 20px 16px 0 33px; resize: vertical; }
+/* Menu a tendina: freccia propria a 24px dal bordo destro (prima quella del browser stava attaccata al bordo) */
+.wf-field select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 64px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 20 13' fill='none'%3E%3Cpath d='M.5.8 10 11.6 19.5.8' stroke='%23262626' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 24px center;
+}
 .wf-field input:focus, .wf-field select:focus, .wf-field textarea:focus { outline: 2px solid var(--ink); outline-offset: -2px; }
 .wf-field label { z-index: 1; }
 .wf-field--tel { display: flex; }
@@ -483,7 +497,6 @@ body { margin: 0; }
   .wf-carousel__viewport { margin-right: -48px; }
   .wf-carousel__track { padding-right: 48px; }
   .wf-carousel__arrow { right: 28px; }
-  .wf-banner__panel { padding-left: 48px; }
 }
 /* Tablet */
 @media (max-width: 1023px) {
@@ -493,7 +506,7 @@ body { margin: 0; }
   .wf-banner { grid-template-columns: 1fr; aspect-ratio: auto; }
   .wf-banner__panel::before { opacity: 1; } /* impilato: il pannello non è più sopra l'immagine */
   .wf-banner__img { grid-column: 1; height: 360px; padding-right: 12px; }
-  .wf-banner__panel { grid-column: 1; grid-row: 2; padding: 40px 48px; }
+  .wf-banner__panel { grid-column: 1; grid-row: 2; }
   /* Menu ancore tablet/mobile: pulsante SEZIONI + pannello a tendina, CTA sempre visibile */
   .wf-anchors__bar { position: relative; gap: 16px; }
   .wf-anchors__toggle { display: inline-flex; }
@@ -535,12 +548,12 @@ body { margin: 0; }
   .wf-tile { height: 96px; }
   .wf-tile__img { flex-basis: 96px; height: 64px; }
   .wf-banner__img { height: 246px; }
-  .wf-banner__panel { padding: 32px 16px; }
+  .wf { --pad-box: 56px; }
+  .wf-banner__panel { padding: var(--pad-box) 16px; }
   .wf-banner .wf-btn { display: block; text-align: center; }
   .wf-form__req { margin-top: -24px; }
   .wf-logos { grid-template-columns: repeat(2, 1fr); }
   .wf-form { flex-direction: column; gap: 16px; }
-  .wf-form-section { padding: 56px 0; }
   .wf-footer { padding: 60px 0 88px; }
   .wf-footer__cols { flex-direction: column; }
   .wf-footer__legal { justify-content: flex-start; }

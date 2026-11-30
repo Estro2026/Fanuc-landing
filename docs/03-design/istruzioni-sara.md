@@ -146,3 +146,9 @@
 ## 2026-11-30 · Wireframe: titoli e testi fino ai margini
 - Fonte: CLIENTE. Tolti i limiti di larghezza (820px su H2, intro, blocco centrato, FAQ; 540px in hero; 474px nel banner): titoli e testi occupano tutta la larghezza disponibile fino ai margini della pagina o della propria colonna.
 
+
+## 2026-11-30 · Wireframe: padding uniforme, opacità visibile, frecce select
+- Fonte: CLIENTE. Un solo padding per i contenitori con fondo (--pad-box: 70px desktop, 56px mobile), usato dal pannello iperammortamento e dalla sezione form. Il banner non ha più il formato fisso 1185x893: l'altezza segue il contenuto.
+- Segnaposto immagine del banner a croce, esteso sotto il pannello: le diagonali si vedono attraverso l'opacità 0.8.
+- Menu a tendina del form: freccia a 24px dal bordo destro.
+
