@@ -177,3 +177,9 @@
 - docs/claims-ledger.md riscritto sui testi del wireframe (sezioni, claim, fonti, stato).
 - Pacchetto Drupal: FANUC-CRX_landing_Drupal_2026-12-02.zip (HTML, CSS, JS, logo, README, docs).
 
+
+## 2026-12-02 · Asset manifest, release checklist e visual audit allineati al wireframe
+- Fonte: CLIENTE (Sara: 'Sì, aggiornali'). I tre documenti erano del mockup (Druk Medium, Smart Square, 8 video, pittogrammi CANTO). Riscritti sul wireframe.
+- visual-audit.md ora contiene misure reali fanuc.eu vs wireframe a 1440px e mobile 375px, con esiti OK / delta voluto / da decidere. Aperti: zoom 175%, CTA header su mobile, colori e font reali, controllo a 1024/1280/320px.
+- Trovato nel controllo: le icone social del footer sono lettere F/Y/L segnaposto; aggiunte a richiesta materiali, manifest e checklist.
+

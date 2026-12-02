@@ -106,6 +106,7 @@ Il wireframe è in scala di grigi di proposito. Per passare ai colori reali:
 - [ ] **Palette definitiva:** la landing eredita i colori del tema Drupal di fanuc.eu (giallo rilevato `#FED100`, blu scuro `#06161F`, bianco) oppure segue il Brand Platform (`#FFD702`, `#C32C30`, `#000000`)? Serve una scelta unica.
 - [ ] **Font:** su fanuc.eu si usa **DIN Pro**. Confermate che il tema Drupal della landing lo carica già e che la licenza copre il dominio di pubblicazione. In caso contrario: DIN Pro Regular, Medium e Bold in WOFF2.
 - [ ] **Logo FANUC:** confermare che il file SVG in uso (rosso `#C32C30`) è quello ufficiale, oppure inviare quello corretto.
+- [ ] **Icone social del footer:** nel wireframe i tre cerchi da 30 px contengono le lettere F, Y, L. Servono le icone **Facebook, YouTube e LinkedIn** in SVG, come su fanuc.eu, e conferma dei tre profili collegati (FanucEurope, @FANUCEurope, fanuc-europe).
 
 ---
 
