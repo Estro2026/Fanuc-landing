@@ -1,0 +1,191 @@
+# Fonti di ogni sezione — da quale pagina fanuc.eu è presa
+
+> Aggiornato: 2026-12-02 · wireframe `wireframe-conversione`, pagina dal commit `143610d`
+> Wireframe online: https://estro2026.github.io/Fanuc-landing/wireframe/
+> Etichette: **MATERIALE** = preso da una pagina fanuc.eu (struttura, misure, comportamento) · **RICERCA** = dato verificato su fanuc.eu · **PROPOSTA** = scelta nostra · **INFERENZA** = dedotto, da confermare.
+
+**Cosa significa "preso da":** per ogni sezione abbiamo ripreso da quella pagina il *componente* (struttura, misure, comportamento). Il **copy non è copiato dalle pagine**: i testi sono una PROPOSTA diretta, con fatti tecnici da fanuc.eu/it-it/serie-crx e keyword/frasi dagli annunci Google Ads (vedi ultima tabella).
+
+**Come sono state rilevate le misure:** con DevTools, riaprendo ogni pagina il 2026-12-02, a viewport 1440×900. Attenzione: quando la pagina ha la barra di scorrimento verticale la larghezza utile è **1425px** (contenuto 1185px tra margini di 120); senza barra è **1440px** (contenuto 1200px). Le due letture sono lo stesso layout: per questo si trovano sia 563 sia 570 px per le colonne del form, sia 374 sia 379 px per le tessere.
+
+## Riepilogo
+
+| # | Sezione del wireframe | Pagina fanuc.eu | Componente |
+|---|---|---|---|
+| 0 | Header | `/it-it/fanuc-iper-ammortamento-2026` | Header: fascia colore + barra bianca, logo, CTA |
+| 1 | Hero | `/it-it/fanuc-iper-ammortamento-2026` | Hero testo a sinistra + immagine a destra |
+| – | Menu intermedio (barra ancore) | `/it-it/fanuc-iper-ammortamento-2026` | Barra "Overview" sticky |
+| 2 | Il problema delle PMI | `/it-it/prodotto/robot/crx-10ia` | "Ti presentiamo la serie CRX": media 16:9 + testo |
+| 3 | 8 motivi per scegliere CRX | `/it-it/fanuc-iper-ammortamento-2026` | "Vantaggi principali": carosello di card |
+| 4 | Cobot per handling, saldatura e pallettizzazione | `/it-it/applicazioni` | Griglia di tessere gialle per applicazione |
+| 5 | Iperammortamento 2026 | `/it-it` (home) | Banner con immagine e pannello scuro semitrasparente |
+| 6 | Affidabilità FANUC, assistenza in Italia | `/it-it/costruisci-il-tuo-futuro-con-fanuc` | Blocco centrato: titolo, testo, filetto |
+| 7 | Parla con un esperto (form) | `/it-it/descrizione-del-prodotto` | Form "Contattaci" a due colonne |
+| – | Footer | `/it-it/fanuc-iper-ammortamento-2026` | Footer a colonne, social, link legali |
+| – | FAQ | nessuna pagina indicata | Elenco apribile: **PROPOSTA** (vedi nota in fondo) |
+
+---
+
+## 0 · Header — `/it-it/fanuc-iper-ammortamento-2026`
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Fascia colore in alto | 32px | 32px |
+| Barra bianca | 120px | 120px |
+| Logo | 251×56 a x120, y64 | 251×56 a x120, y64 |
+| CTA | padding 15/34, 16/22 bold maiuscolo, altezza 54 | uguale |
+| Posizione CTA | termina a x1351 | termina a x1378 (allineata a destra con padding 48) |
+
+Differenza: la CTA del wireframe sta 27px più a destra. Il resto coincide. Su mobile (375px) fanuc.eu mette il pulsante a tutta larghezza sotto il logo (341×63), il wireframe lo tiene sulla stessa riga: da decidere.
+
+## 1 · Hero — `/it-it/fanuc-iper-ammortamento-2026`
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Altezza | 747px | 748px (`100svh` − header) |
+| Immagine | 712×477 a x713 | 713×476 a x713 |
+| H1 | 56/66 bold, largo 540, margine sotto 32 | 56/66 (scala con l'altezza dello schermo), largo 541 |
+| Lead | 28/39,2, margine sopra 28 | 28/39,2 |
+| CTA | padding 15/34, altezza 52–54 | padding 15/34, altezza 54 |
+
+Aggiunte nostre (PROPOSTA): scalatura fluida per zoom del browser e schermi bassi. La freccia di scorrimento (cerchio giallo 40×40) è stata rilevata sulla pagina ROBOSHOT Plast, non verificata sulla pagina Iperammortamento.
+
+## Menu intermedio — `/it-it/fanuc-iper-ammortamento-2026`
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Altezza barra | 76px, sticky, fondo scuro | 76px, sticky, fondo al vivo |
+| Voci | 16/24, a x140, x349, x539, x612 (gap 44) | 16/24, a x140 con gap 44 |
+| CTA "Contattaci" | 161×54, termina a x1303 | 161×54, termina a x1303 |
+
+Voci diverse (nostre): Vantaggi, Applicazioni, Iperammortamento, FAQ, perché le sezioni sono diverse. Sotto 1024px diventa pulsante "SEZIONI" con tendina: **PROPOSTA**, non presente su fanuc.eu.
+
+## 2 · Il problema delle PMI — `/it-it/prodotto/robot/crx-10ia`
+
+Componente "Ti presentiamo la serie CRX" (H3 sulla pagina). Rilevato il 2026-12-02.
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Media | 593×333 (16:9) a x120 | 593×333 a x120 |
+| Pulsante play | 60×60 giallo, al centro del media | 60×60, al centro |
+| Testo | a x753 (media + 40px), largo 553 | a x753 |
+| Titolo | 32/40 bold, margine sotto 16 | 32/40 |
+| Testo | 20/28 | 20/28 |
+
+Contenuto: nella pagina il testo è "I nostri cobot CRX sono sicuri, flessibili, veloci da implementare e facili da programmare…". Nel wireframe il testo è **PROPOSTA**: tre punti (mancano persone, compiti ripetitivi, paura della complessità) e una frase di chiusura.
+
+## 3 · 8 motivi per scegliere CRX — `/it-it/fanuc-iper-ammortamento-2026`
+
+Componente "Vantaggi principali": 4 card nella pagina, carosello con freccia e barra. Nel wireframe le card sono 8.
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Card | 384×405, padding 32/20/36 | 384×406, padding 32/20/36 |
+| Passo tra card | 410px (gap 26) | 410px |
+| Pittogramma / media | 172×172 | 172×172 |
+| Titolo card | 28/39,2, centrato | 28/39,2, centrato |
+| Freccia "Avanti" | cerchio giallo 40×40, sul bordo destro del contenuto | cerchio 40×40, stesso punto |
+| Barra a segmenti | segmento attivo 6px, inattivi 2px, tondi | uguale |
+
+Comportamento ripreso: all'inizio solo "Avanti"; "Precedente" compare dopo aver avanzato. Questo secondo passaggio l'ho verificato cliccando "Avanti" sul carosello di `/it-it/serie-crx`, che usa lo stesso componente: "Precedente" compare a sinistra, sul bordo del contenuto. Differenze: nello slot media il wireframe ha un segnaposto immagine (fanuc.eu ha un pittogramma); i segmenti sono larghi 230px (valore su serie-crx), su Iperammortamento sono 300px perché i segmenti sono 2: la larghezza dipende dal numero di slide.
+
+## 4 · Cobot per handling, saldatura e pallettizzazione — `/it-it/applicazioni`
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Griglia | 3 colonne, gap 32 | 3 colonne, gap 32 |
+| Tessera | 379×112 (contenitore 1200) | 374×112 (contenitore 1185) |
+| Padding interno | 0 16 0 15 | 0 16 0 15 |
+| Immagine | 120×80 | 120×80 |
+| Etichetta | 16/22 bold maiuscola, margine sinistro 16 | uguale |
+| Fondo | giallo #FED100 | grigio (fase wireframe) |
+| Angolo tagliato | triangolo di 18px ruotato di 45° (taglio ≈ 25px) | taglio di 24px |
+
+La differenza di 5px sulla larghezza della tessera dipende solo dalla barra di scorrimento (1425 contro 1440): a parità di condizioni la tessera è 379. Non c'è il pulsante "VEDI TUTTI" (129×32): lo abbiamo tolto perché porta fuori dalla landing. Le 6 voci (Metalmeccanica, Food & Beverage, Logistica e packaging, Elettronica, Automotive, Medicale) vengono da `/it-it/serie-crx` (RICERCA).
+
+## 5 · Iperammortamento — `/it-it` (home)
+
+Componente: banner con immagine e **pannello scuro #06161F con opacity 0,8**. In home ce ne sono sei, con il pannello a sinistra o a destra. Quelli con pannello a destra, come nel wireframe, sono "Aumento dell'efficienza, della precisione e della produttività" e "Dai forma al tuo futuro con FANUC".
+
+| Misura | fanuc.eu (home) | Wireframe |
+|---|---|---|
+| Larghezza banner | **a tutta larghezza** (1425) | dentro i margini (1185) |
+| Altezza | 960px | 678px (dal contenuto) |
+| Pannello | 713 a x713, #06161F, opacity 0,8 | 593 a x713, grigio #262626, opacity 0,8 |
+| Testo | a 96px dal bordo del pannello, H2 42/52, largo 471 | a 70px dal bordo, H2 42/52 |
+
+Il wireframe usa invece la variante **dentro i margini** (1185×893, pannello 593) del componente "Dispositivi CRX" di `/it-it/serie-crx` e `/it-it/prodotto/robot/crx-10ia`; altezza e padding sono stati ridotti su richiesta del 2026-11-30. **Da decidere:** restare con la variante dentro i margini o passare a quella a tutta larghezza della home.
+
+L'indirizzo che hai indicato contiene i parametri di una campagna Google Ads (`gclid` e altri). Non l'ho aperto con quei parametri, per non generare un clic sulla campagna: ho aperto la home senza parametri. Senza parametri la home non cita l'iperammortamento: se con i parametri compare un blocco dedicato, dimmi quale.
+
+## 6 · Affidabilità FANUC — `/it-it/costruisci-il-tuo-futuro-con-fanuc`
+
+Rilevato il 2026-12-02. Questa sezione è quella in cui il wireframe si discosta di più dalla fonte.
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Titolo | 56/66 bold, centrato, largo 820, margine sopra 64 e sotto 32 (è un H1 nella pagina) | 42/52 bold, H2 centrato |
+| Sottotitolo | 28/39 regolare, centrato, margine sotto 64 | 20/28 |
+| Filetto | 186×1px, colore scuro #06161F, centrato | 140×3px, grigio chiaro |
+| Contenitore | 1185 su fondo bianco con padding 0 26 | a tutta larghezza |
+
+Nella nostra pagina il titolo è un H2 (la pagina ha un solo H1), ma la dimensione potrebbe seguire la fonte. **Da decidere:** allineare titolo (56/66), sottotitolo (28/39) e filetto (186×1px scuro) alla fonte.
+
+## 7 · Parla con un esperto (form) — `/it-it/descrizione-del-prodotto`
+
+Componente "Contattaci". Rilevato il 2026-12-02.
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Sezione | fondo giallo, padding 70 sopra e sotto | padding 70 |
+| Titolo | 42/52 bold, margine sotto 32 | 42/52 |
+| Titoli di gruppo ("Informazioni personali" / "commerciali") | 22/30, margine sotto 32 | 22/30 |
+| Colonne | 570 (a x120 e x750), gap 60 (contenitore 1200) | 563 (a x120 e x742) (contenitore 1185) |
+| Campo | altezza 60, padding-left 33, 16/20 peso 500 | uguale |
+| Passo tra campi | 107px | 107px |
+| Etichetta a linguetta | 12/16, peso 500, a x+33 dal campo | uguale |
+| Area di testo | 199px | 140px |
+| Telefono | padding-left 70 (selettore bandiera) | prefisso testuale "IT +39" |
+| Pulsante INVIA | 111×54, padding 15/34, fondo #06161F | 113×54, fondo scuro |
+
+Campi ripresi tali e quali: Nome, Cognome, E-mail, Paese, Numero di telefono, Seleziona la tua richiesta, Azienda, Titolo, Specificare il proprio interesse, privacy e cookie policy, consenso marketing. Differenze: area di testo più bassa nel wireframe (140 invece di 199) e telefono senza selettore con bandiera. Menu a tendina: freccia a 24px dal bordo (PROPOSTA: il componente fanuc.eu usa un proprio selettore).
+
+## Footer — `/it-it/fanuc-iper-ammortamento-2026`
+
+| Misura | fanuc.eu | Wireframe |
+|---|---|---|
+| Padding | 60 sopra, 16 sotto | 60 / 16 |
+| Titolo colonna | 12px, margine sotto 24 | 12/16, margine 24 |
+| Link | 14/26 bold, passo 38px | 14/26 bold, passo 38px |
+| Cerchi social | 30×30 | 30×30 (lettere F · Y · L al posto delle icone) |
+| Link legali | 12px peso 500 | 12/16 peso 500 |
+| Altezza | 581px | 383px |
+| Colonne | 7 colonne con l'intero sito (Prodotti, Soluzioni, Servizio clienti, Education, Notizie, Informazioni, Contatti) | 5 colonne con link alle sezioni della landing |
+
+Il footer è più basso perché abbiamo tolto i link che portano fuori dalla landing (PROPOSTA). Restano verso fanuc.eu, in nuova scheda, i link legali e social.
+
+---
+
+## Da dove arriva il copy
+
+| Sezione | Origine del testo |
+|---|---|
+| Hero | PROPOSTA. Lead ripreso dagli annunci Google Ads ("La semplicità di un cobot con l'affidabilità della robotica FANUC"); dati da serie-crx |
+| Problema PMI | PROPOSTA (3 punti); "automatizzi un passo alla volta" dagli annunci |
+| 8 motivi | PROPOSTA; fatti tecnici da `/it-it/serie-crx` (30 kg, ±0,03 mm, 8 anni, Food NSF-H1, sensori di forza, 200–240 V, drag & drop, EOAT) |
+| Applicazioni | PROPOSTA; sei settori da serie-crx; "turni non presidiati", "piccoli lotti misti" dagli annunci |
+| Iperammortamento | PROPOSTA; descrizione generale da `/it-it/fanuc-iper-ammortamento-2026`, da validare con un consulente fiscale. Nessuna aliquota |
+| Affidabilità FANUC | PROPOSTA; "test di vita accelerati" da serie-crx; "assistenza in Italia" dagli annunci |
+| Form | Campi e voci da `/it-it/descrizione-del-prodotto`; consenso marketing ripreso dalla stessa pagina; voci del menu "richiesta" PROPOSTA |
+| FAQ | PROPOSTA; nessun componente fanuc.eu indicato: elenco apribile nativo, 7 domande |
+
+Dettaglio dei claim e dello stato di verifica: `docs/claims-ledger.md`. Keyword: `docs/02-research/keyword-landing-crx.md`.
+
+## Punti da decidere emersi dal confronto
+
+1. **Banner iperammortamento:** variante dentro i margini (come ora) o a tutta larghezza (come in home).
+2. **Blocco "Affidabilità FANUC":** allineare dimensioni di titolo, sottotitolo e filetto alla fonte.
+3. **CTA dell'header:** posizione (oggi 27px più a destra) e, su mobile, a tutta larghezza sotto il logo come su fanuc.eu.
+4. **Area di testo e telefono nel form:** altezza 199 invece di 140 e selettore con bandiera come la fonte.
+5. **Indirizzo della home con parametri Google Ads:** confermare quale blocco della home è l'iperammortamento.
+6. **FAQ:** indicare un componente di riferimento su fanuc.eu, oppure confermare la proposta.

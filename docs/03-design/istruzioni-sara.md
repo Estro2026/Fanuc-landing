@@ -183,3 +183,10 @@
 - visual-audit.md ora contiene misure reali fanuc.eu vs wireframe a 1440px e mobile 375px, con esiti OK / delta voluto / da decidere. Aperti: zoom 175%, CTA header su mobile, colori e font reali, controllo a 1024/1280/320px.
 - Trovato nel controllo: le icone social del footer sono lettere F/Y/L segnaposto; aggiunte a richiesta materiali, manifest e checklist.
 
+
+## 2026-12-02 · Documento delle fonti per sezione
+- Fonte: CLIENTE (Sara indica la pagina fanuc.eu di origine di ogni sezione). Header, hero, menu intermedio, footer: fanuc-iper-ammortamento-2026. Problema PMI: prodotto/robot/crx-10ia. 8 motivi: fanuc-iper-ammortamento-2026. Applicazioni: /applicazioni. Iperammortamento: home it-it. Affidabilità: costruisci-il-tuo-futuro-con-fanuc. Parla con un esperto: descrizione-del-prodotto.
+- Creato docs/03-design/fonti-sezioni.md dopo aver riaperto e misurato ogni pagina. Emersi 6 punti da decidere: banner iperammortamento (home a tutta larghezza vs dentro i margini), blocco Affidabilità (titolo 56/66, sottotitolo 28/39, filetto 186x1 scuro), posizione CTA header, area di testo form (199 vs 140), indirizzo home con parametri Google Ads, componente FAQ.
+- Corrette due righe di visual-audit.md: altezza card (405 vs 406 = OK) e larghezza tessere (differenza = solo barra di scorrimento).
+- L'URL della home con gclid non è stato aperto con i parametri (per non generare un clic sulla campagna).
+

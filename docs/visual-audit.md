@@ -4,7 +4,8 @@
 > Sostituisce l'audit del 2026-11-17, che era vuoto ("DA MISURARE") e riguardava il mockup (Druk Medium, Smart Square, #FFD702).
 > Questa volta le misure sono **reali**: rilevate con DevTools su fanuc.eu e sul wireframe, a viewport 1440×900 (larghezza utile 1425px per la barra di scorrimento).
 
-**Fonti di riferimento (fanuc.eu):** `/it-it/campagna/scopri-roboshot-a-plast-2026`, `/it-it/fanuc-iper-ammortamento-2026`, `/it-it/descrizione-del-prodotto`, `/it-it/serie-crx`, `/it-it/applicazioni`.
+**Fonti di riferimento (fanuc.eu):** `/it-it/campagna/scopri-roboshot-a-plast-2026`, `/it-it/fanuc-iper-ammortamento-2026`, `/it-it/descrizione-del-prodotto`, `/it-it/serie-crx`, `/it-it/applicazioni`, `/it-it/prodotto/robot/crx-10ia`, `/it-it`, `/it-it/costruisci-il-tuo-futuro-con-fanuc`. Quale pagina è la fonte di ogni sezione: `docs/03-design/fonti-sezioni.md`.
+**Barra di scorrimento:** con la barra verticale la larghezza utile è 1425px (contenuto 1185), senza è 1440px (contenuto 1200). Le differenze di 5–15px tra una lettura e l'altra dipendono solo da questo.
 **Esiti:** OK = coincide · DELTA VOLUTO = scostamento deciso (con la richiesta di Sara) · DA DECIDERE = scostamento da valutare · PENDING = non ancora verificato.
 
 ## 1. Layout e header (desktop 1440px)
@@ -39,13 +40,18 @@
 | Carosello: slot media | pittogramma 172×172 | 172×172 | 0 | OK |
 | Carosello: card, padding | 32/20/36 | 32/20/36 | 0 | OK |
 | Carosello: freccia | cerchio 40px, chevron sottile, a cavallo del bordo | 40px, stesso comportamento (solo Avanti all'inizio) | 0 | OK |
-| Carosello: altezza card | 545px (testi più lunghi, con pittogramma) | 406px | −139 | DELTA VOLUTO (testi più brevi, nessun link) |
-| Tessera applicazione | 379×112, gap 32, immagine 120×80 | 374×112, gap 32, immagine 120×80 | −5 in larghezza | DELTA VOLUTO (contenitore a 1185px come tutta la pagina; su `/applicazioni` il contenitore è 1200px) |
-| Banner iperammortamento: larghezza | 1185px, pannello 593px a x713 | 1185px, pannello 593px a x713 | 0 | OK |
+| Carosello: altezza card | 405px (pagina Iperammortamento, "Vantaggi principali") | 406px | +1 | OK |
+| Tessera applicazione | 379×112, gap 32, immagine 120×80 (pagina senza barra di scorrimento: contenitore 1200) | 374×112 a 1425 utili; a 1440 utili sarebbe 379 | 0 a parità di larghezza | OK (la differenza di 5px è solo la barra di scorrimento) |
+| Banner iperammortamento: larghezza | variante dentro i margini (serie-crx): 1185px, pannello 593px a x713 · variante a tutta larghezza (home): 1425px, pannello 713px a x713 | 1185px, pannello 593px a x713 | 0 con serie-crx; −240 con la home | DA DECIDERE (la fonte indicata per la sezione è la home: vedi `docs/03-design/fonti-sezioni.md`) |
 | Banner: opacity pannello | 0,8, colore #06161F | 0,8, grigio #262626 | colore | OK (colore grigio per il wireframe) |
 | Banner: altezza | 893px | 678px | −215 | DELTA VOLUTO (richiesta 2026-11-30: padding uniforme, altezza dal contenuto) |
 | Banner: padding intorno al testo | testo a 96px dal bordo del pannello | 70px su tutti i lati (testo a x783) | −26 | DELTA VOLUTO (padding unico dei contenitori con fondo) |
-| FAQ: domanda | — | 28/39,2, riga alta 79px | — | PENDING (nessun riferimento rilevato) |
+| FAQ: domanda | — | 28/39,2, riga alta 79px | — | PENDING (nessun componente di riferimento indicato) |
+| Perché FANUC: titolo | 56/66 bold centrato (`/costruisci-il-tuo-futuro-con-fanuc`, H1 nella pagina) | 42/52 bold centrato (H2) | −14 / −14 | DA DECIDERE |
+| Perché FANUC: sottotitolo | 28/39 regolare, margine sotto 64 | 20/28 | −8 / −11 | DA DECIDERE |
+| Perché FANUC: filetto | 186×1px scuro #06161F | 140×3px grigio chiaro | forma e colore | DA DECIDERE |
+| Problema PMI: media + testo | media 593×333, play 60, testo a x753 largo 553, titolo 32/40, testo 20/28 (`/prodotto/robot/crx-10ia`) | identico | 0 | OK |
+| Form: colonne e campi | colonne 570 (x120 e x750), campi 570×60, area di testo 199 (`/descrizione-del-prodotto`, senza barra di scorrimento) | colonne 563, campi 563×60, area di testo 140 | −7 (barra) · −59 (area di testo) | OK (larghezza) · DA DECIDERE (area di testo) |
 
 ## 4. Form
 
@@ -98,6 +104,7 @@
 
 ## Aperti
 
+0. Banner iperammortamento (variante della home a tutta larghezza o dentro i margini), blocco "Perché FANUC" (titolo, sottotitolo, filetto) e area di testo del form: vedi `docs/03-design/fonti-sezioni.md`.
 1. Zoom 175%: accettare l'uscita di 30px della nota in hero, oppure compattare ancora.
 2. Header mobile: seguire fanuc.eu (CTA a tutta larghezza sotto il logo) o tenere la riga unica.
 3. Colori e font reali: ripetere l'audit a colori e con DIN Pro, perché cambiano wrapping e altezze.
