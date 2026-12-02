@@ -170,3 +170,10 @@
 ## 2026-12-02 · Wireframe: immagini al posto dei mini video nei benefit
 - Fonte: CLIENTE. Nel carosello 'Non tutti i cobot sono uguali' lo slot 172x172 contiene un segnaposto immagine (riquadro con diagonali) invece del mini video. I mini video non sono più previsti in questa sezione del wireframe.
 
+
+## 2026-12-02 · Documenti allineati al wireframe
+- Fonte: CLIENTE (Sara: tutto il materiale deve essere aggiornato a questa versione di wireframe). Copy: PROPOSTA.
+- docs/06-handoff/richiesta-materiali.md riscritta: hero con immagine fissa 3:2 (niente video), video di presentazione CRX opzionale con poster e sottotitoli, 8 immagini benefit 172x172, 6 miniature applicazioni 120x80, immagine banner iperammortamento 7:4 con pannello opacity .8, 5 loghi clienti con autorizzazione, palette e font (tema Drupal vs Brand Platform), approvazione copy, legale, tecnico Drupal (componenti, form, CRM, tracking, tag conversione Google Ads). Sezione 'Non più necessari': video hero, 8 video, testimonianza Bonvicini, Druk Medium, tagline, asset CANTO.
+- docs/claims-ledger.md riscritto sui testi del wireframe (sezioni, claim, fonti, stato).
+- Pacchetto Drupal: FANUC-CRX_landing_Drupal_2026-12-02.zip (HTML, CSS, JS, logo, README, docs).
+
