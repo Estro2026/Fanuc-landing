@@ -63,7 +63,7 @@
         <div class="wf-carousel__viewport">
           <ul ref="track" class="wf-carousel__track" @scroll.passive="onScroll">
             <li v-for="b in benefits" :key="b.t" class="wf-vcard">
-              <span class="wf-ph wf-vcard__media">▶ MINI VIDEO<br>{{ b.v }}</span>
+              <span class="wf-ph wf-ph--img wf-vcard__media">IMMAGINE<br>{{ b.v }}</span>
               <h3 class="wf-h4">{{ b.t }}</h3>
               <p class="wf-vcard__text">{{ b.c }}</p>
             </li>
@@ -405,6 +405,14 @@ body { margin: 0; }
 .wf-carousel__track::-webkit-scrollbar { display: none; }
 .wf-vcard { flex: 0 0 384px; scroll-snap-align: start; padding: 32px 20px 36px; text-align: center; background: var(--band); }
 .wf-vcard__media { width: 172px; height: 172px; margin: 0 auto; font-size: 11px; font-weight: 700; }
+/* Segnaposto immagine standard del wireframe: riquadro con le due diagonali */
+.wf-ph--img {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), #a6a6a6 calc(50% - 1px), #a6a6a6 calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1px), #a6a6a6 calc(50% - 1px), #a6a6a6 calc(50% + 1px), transparent calc(50% + 1px)),
+    var(--ph);
+}
+.wf-vcard__media { text-shadow: 0 0 4px var(--ph), 0 0 4px var(--ph); }
 .wf-vcard .wf-h4 { margin: 20px 0; }
 .wf-vcard__text { font-size: 16px; line-height: 24px; }
 /* Frecce Drupal: cerchio 40px a cavallo del bordo del contenuto, centrate sull'altezza delle card, chevron 20×13 */

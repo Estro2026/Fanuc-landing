@@ -166,3 +166,7 @@
 - Hero: altezza = viewport meno header; H1, lead, spazi e altezza immagine scalano anche sull'altezza dello schermo; immagine e testo centrati tra loro. A 1440x900 i valori restano quelli di fanuc.eu (H1 56, lead 28, immagine 476).
 - Schermi bassi (altezza <= 760px, es. zoom 125%+ su laptop): header compatto (fascia 16 + barra 88, logo 188x42), freccia di scorrimento nascosta.
 - Verificato: 100% (1440x900, 1920x960), 125% (1152x650), 150% (960x540) dentro la viewport; 175% (823x460) supera di circa 30px solo la nota a piè.
+
+## 2026-12-02 · Wireframe: immagini al posto dei mini video nei benefit
+- Fonte: CLIENTE. Nel carosello 'Non tutti i cobot sono uguali' lo slot 172x172 contiene un segnaposto immagine (riquadro con diagonali) invece del mini video. I mini video non sono più previsti in questa sezione del wireframe.
+
