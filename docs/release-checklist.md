@@ -1,6 +1,6 @@
 # Release Checklist — FANUC CRX Landing (versione wireframe → Drupal)
 
-> Aggiornato: 2026-12-02 · riferimento: wireframe `wireframe-conversione`, pagina dal commit `143610d`
+> Aggiornato: 2026-12-03 · riferimento: wireframe `wireframe-conversione`, pagina dal commit `143610d`
 > Sostituisce la checklist del 2026-11-17, scritta per il mockup Vue (Druk Medium, `VITE_LEAD_ENDPOINT`, S01–S07 del mockup).
 > Il wireframe è online su https://estro2026.github.io/Fanuc-landing/wireframe/. Lo sviluppo avviene in **Drupal**: gli item tecnici sono scritti per quel contesto.
 
@@ -10,7 +10,7 @@ Materiali (dettaglio e misure in `docs/06-handoff/richiesta-materiali.md`)
 - [ ] **Immagine hero** 3:2 (min 2000×1334)
 - [ ] **8 immagini benefit** 1:1 (min 344×344) oppure pittogrammi ufficiali
 - [ ] **6 miniature applicazioni** 3:2 (min 240×160)
-- [ ] **Immagine banner iperammortamento** 7:4 (min 2370×1356)
+- [ ] **Immagine banner iperammortamento** 3:2 a tutta larghezza (min 2850×1920)
 - [ ] **Media della sezione problema:** video di presentazione CRX (autorizzazione per quello di fanuc.eu, oppure video dedicato) con poster e sottotitoli `.vtt`
 - [ ] **Icone social** SVG (oggi lettere F · Y · L)
 - [ ] **Palette definitiva** (tema Drupal fanuc.eu oppure Brand Platform) e **font DIN Pro** confermato nel tema
@@ -25,7 +25,7 @@ Contenuti e legale
 - [ ] **Cookie banner** conforme GDPR: strumento e configurazione
 
 Tecnica (Drupal)
-- [ ] **Componenti Drupal** del tema disponibili e riutilizzabili: hero testo + immagine, barra ancore sticky, media + testo, carosello vantaggi, griglia tessere, banner con pannello semitrasparente, blocco centrato, FAQ, form "Contattaci", header, footer
+- [ ] **Componenti Drupal** del tema disponibili e riutilizzabili: hero testo + immagine, barra ancore sticky, media + testo, carosello vantaggi, griglia tessere, banner a tutta larghezza con pannello semitrasparente, blocco centrato, FAQ, form "Contattaci", header, footer
 - [ ] **Destinazione del form:** CRM / sistema, e-mail di notifica, mappatura campi
 - [ ] **Voci del menu "Seleziona la tua richiesta":** confermate o sostituite con quelle del CRM
 - [ ] **Stati del form da definire:** conferma di invio (messaggio o pagina di ringraziamento), errori di validazione, errore di invio. Nel wireframe non esistono
@@ -36,8 +36,8 @@ Tecnica (Drupal)
 
 Responsive e zoom
 - [ ] Controllo a 1024, 1280 e 320px (verificati finora: 1440, 1920, 768, 375; zoom 100%, 125%, 150%)
+- [ ] **Banner iperammortamento:** altezza 960px come la fonte, che lascia ~210px sopra e sotto il testo; decidere se tenerla
 - [ ] **Hero a zoom 175%:** a 823×460 la nota con l'asterisco esce di circa 30px dalla viewport. Decidere se accettabile
-- [ ] **Header su mobile:** su fanuc.eu a 375px il pulsante sta sotto il logo a tutta larghezza (341×63); nel wireframe sta sulla stessa riga del logo. Decidere quale seguire
 - [ ] Test su Safari iOS e Chrome Android (touch, swipe del carosello, tendina "SEZIONI")
 - [ ] Confronto con il tema Drupal reale, non solo con le misure rilevate
 
@@ -59,15 +59,15 @@ Contenuti e qualità
 ## ✅ Implementato nel wireframe
 
 Struttura (7 sezioni + header e footer) — ordine richiesto
-- [x] Header: fascia 32px + barra 120px, logo 251×56, CTA "Parla con un esperto"
+- [x] Header: fascia 32px + barra 120px, logo 251×56, CTA "Parla con un esperto" (desktop: termina a x1351; mobile: sotto il logo a tutta larghezza)
 - [x] 1 Hero: cos'è CRX e per chi è, CTA "Parla con un esperto", immagine fissa (niente video)
 - [x] Barra ancore sticky al vivo; su tablet/mobile pulsante "SEZIONI" con tendina e "Contattaci" sempre visibile
 - [x] 2 Problema PMI: 3 punti (mancano persone, compiti ripetitivi, paura della complessità)
 - [x] 3 Otto benefit: carosello con frecce Drupal (Precedente solo dopo aver avanzato, Avanti fino all'ultima card), barra a segmenti, swipe su mobile
 - [x] 4 Applicazioni per settore: 6 tessere
-- [x] 5 Iperammortamento: cos'è, perché CRX, cosa serve, CTA "Scopri se la tua azienda può accedere", nota "non è consulenza fiscale", pannello con opacity 0,8
-- [x] 6 Perché FANUC: blocco centrato, filetto, 5 segnaposto loghi
-- [x] 7 FAQ (7 domande) e form "Parla con un esperto" (stesso componente "Contattaci" di fanuc.eu)
+- [x] 5 Iperammortamento: banner a tutta larghezza 1425×960 come la home, pannello 713px con opacity 0,8; cos'è, perché CRX, cosa serve, CTA "Scopri se la tua azienda può accedere", nota "non è consulenza fiscale"
+- [x] 6 Perché FANUC: blocco centrato con le misure della fonte (titolo 56/66, sottotitolo 28/39, filetto 186×1), 5 segnaposto loghi
+- [x] 7 FAQ (7 domande) e form "Parla con un esperto" (stesso componente "Contattaci" di fanuc.eu: area di testo 199px, telefono con selettore del prefisso e bandiera)
 - [x] Footer a colonne che non fa uscire dalla landing: i link portano alle sezioni; solo pagine legali e social si aprono in nuova scheda
 
 Layout e misure

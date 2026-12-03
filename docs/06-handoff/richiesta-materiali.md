@@ -78,10 +78,10 @@ Settori (da fanuc.eu/it-it/serie-crx): **Metalmeccanica · Food & Beverage · Lo
 
 ## 5. Immagine del banner Iperammortamento — priorità B
 
-Nella sezione "Iperammortamento 2026: CRX può rientrarci" c'è un'immagine a tutto banner con, sulla metà destra, un pannello scuro **semitrasparente (opacity 0,8)**: l'immagine si intravede sotto.
+Nella sezione "Iperammortamento 2026: CRX può rientrarci" il banner è **a tutta larghezza** (come sulla home di fanuc.eu): immagine di sfondo e, sulla metà destra, un pannello scuro **semitrasparente (opacity 0,8)** attraverso cui l'immagine si intravede.
 
 - [ ] **Soggetto:** CRX in una linea di produzione interconnessa o con dati a schermo (tema "digitale / industria 4.0"), pulito e poco affollato.
-- [ ] **Formato 7:4**, minimo **2370 × 1356 px** (su desktop 1185 × 678 px).
+- [ ] **Formato 3:2**, minimo **2850 × 1920 px** (su desktop il banner è 1425 × 960 px, a tutta larghezza).
 - [ ] **Soggetto principale nella metà sinistra**, perché la destra è coperta dal pannello. Su tablet e smartphone l'immagine è mostrata da sola, a tutta larghezza (360 px di altezza, 246 px su smartphone): il soggetto deve restare visibile anche nel ritaglio centrale.
 - [ ] La metà destra può essere più neutra: sotto il pannello il dettaglio si attenua.
 

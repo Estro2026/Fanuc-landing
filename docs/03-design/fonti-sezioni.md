@@ -1,6 +1,6 @@
 # Fonti di ogni sezione — da quale pagina fanuc.eu è presa
 
-> Aggiornato: 2026-12-02 · wireframe `wireframe-conversione`, pagina dal commit `143610d`
+> Aggiornato: 2026-12-03 · wireframe `wireframe-conversione`. Il 2026-12-03 sono stati allineati alla fonte i punti 1–4 della versione del 12-02: banner iperammortamento, blocco Affidabilità, CTA dell'header, form (area di testo e telefono)
 > Wireframe online: https://estro2026.github.io/Fanuc-landing/wireframe/
 > Etichette: **MATERIALE** = preso da una pagina fanuc.eu (struttura, misure, comportamento) · **RICERCA** = dato verificato su fanuc.eu · **PROPOSTA** = scelta nostra · **INFERENZA** = dedotto, da confermare.
 
@@ -34,9 +34,9 @@
 | Barra bianca | 120px | 120px |
 | Logo | 251×56 a x120, y64 | 251×56 a x120, y64 |
 | CTA | padding 15/34, 16/22 bold maiuscolo, altezza 54 | uguale |
-| Posizione CTA | termina a x1351 | termina a x1378 (allineata a destra con padding 48) |
+| Posizione CTA (desktop) | termina a x1351 | termina a x1351 (allineata il 2026-12-03: padding destro 74 = 48 + 26) |
 
-Differenza: la CTA del wireframe sta 27px più a destra. Il resto coincide. Su mobile (375px) fanuc.eu mette il pulsante a tutta larghezza sotto il logo (341×63), il wireframe lo tiene sulla stessa riga: da decidere.
+**Mobile (375px), allineato il 2026-12-03:** come su fanuc.eu il logo sta a x16, y33 (127×32) e la CTA va sotto, a tutta larghezza, a x16, y76: 343px nel wireframe (341 + 2 di margine nella fonte). L'altezza è 43 contro 63 della fonte, solo perché il nostro testo ("Parla con un esperto") sta su una riga e quello della fonte su due. Altezza totale dell'header: 135px.
 
 ## 1 · Hero — `/it-it/fanuc-iper-ammortamento-2026`
 
@@ -107,29 +107,32 @@ La differenza di 5px sulla larghezza della tessera dipende solo dalla barra di s
 
 Componente: banner con immagine e **pannello scuro #06161F con opacity 0,8**. In home ce ne sono sei, con il pannello a sinistra o a destra. Quelli con pannello a destra, come nel wireframe, sono "Aumento dell'efficienza, della precisione e della produttività" e "Dai forma al tuo futuro con FANUC".
 
-| Misura | fanuc.eu (home) | Wireframe |
+| Misura | fanuc.eu (home) | Wireframe (dal 2026-12-03) |
 |---|---|---|
-| Larghezza banner | **a tutta larghezza** (1425) | dentro i margini (1185) |
-| Altezza | 960px | 678px (dal contenuto) |
-| Pannello | 713 a x713, #06161F, opacity 0,8 | 593 a x713, grigio #262626, opacity 0,8 |
-| Testo | a 96px dal bordo del pannello, H2 42/52, largo 471 | a 70px dal bordo, H2 42/52 |
+| Larghezza banner | a tutta larghezza (1425) | a tutta larghezza (1425) |
+| Altezza | 960px | 960px (`min-height`) |
+| Pannello | 713 a x713, #06161F, opacity 0,8 | 713 a x713, grigio #262626, opacity 0,8 |
+| Testo | a 96px dal bordo del pannello, H2 42/52, largo 471 | a x809 (96 dal bordo), H2 42/52, largo 475 |
+| Padding del pannello | — (testo centrato in altezza) | sopra e sotto 70 (`--pad-box`), a sinistra 96, a destra 142 |
 
-Il wireframe usa invece la variante **dentro i margini** (1185×893, pannello 593) del componente "Dispositivi CRX" di `/it-it/serie-crx` e `/it-it/prodotto/robot/crx-10ia`; altezza e padding sono stati ridotti su richiesta del 2026-11-30. **Da decidere:** restare con la variante dentro i margini o passare a quella a tutta larghezza della home.
+Responsive (non rilevato sulla fonte, scelte nostre): sotto 1200px il padding orizzontale del pannello passa a 48; sotto 1024px immagine e pannello si impilano (immagine alta 360, 246 su mobile) e il pannello diventa pieno, senza opacità, perché non è più sopra l'immagine.
+
+Attenzione: con altezza 960 il testo (538px) lascia circa 210px sopra e sotto. È ciò che fa la fonte, ma torna a essere lo spazio che hai segnalato il 2026-11-30 come eccessivo. Se si preferisce l'altezza dal contenuto basta togliere il `min-height`.
 
 L'indirizzo che hai indicato contiene i parametri di una campagna Google Ads (`gclid` e altri). Non l'ho aperto con quei parametri, per non generare un clic sulla campagna: ho aperto la home senza parametri. Senza parametri la home non cita l'iperammortamento: se con i parametri compare un blocco dedicato, dimmi quale.
 
 ## 6 · Affidabilità FANUC — `/it-it/costruisci-il-tuo-futuro-con-fanuc`
 
-Rilevato il 2026-12-02. Questa sezione è quella in cui il wireframe si discosta di più dalla fonte.
+Rilevato il 2026-12-02, allineato il 2026-12-03.
 
 | Misura | fanuc.eu | Wireframe |
 |---|---|---|
-| Titolo | 56/66 bold, centrato, largo 820, margine sopra 64 e sotto 32 (è un H1 nella pagina) | 42/52 bold, H2 centrato |
-| Sottotitolo | 28/39 regolare, centrato, margine sotto 64 | 20/28 |
-| Filetto | 186×1px, colore scuro #06161F, centrato | 140×3px, grigio chiaro |
-| Contenitore | 1185 su fondo bianco con padding 0 26 | a tutta larghezza |
+| Titolo | 56/66 bold, centrato, margine sotto 32 (H1 nella pagina) | 56/66 bold, centrato, margine sotto 32 (H2 nella nostra pagina, che ha un solo H1) |
+| Sottotitolo | 28/39 regolare, centrato, margine sotto 64 | 28/39,2 regolare, centrato, margine sotto 64 |
+| Filetto | 186×1px, #06161F, centrato | 186×1px, #262626 (scuro del wireframe), centrato |
+| Spazio dopo il filetto | 64px | 64px (prima della riga dei loghi) |
 
-Nella nostra pagina il titolo è un H2 (la pagina ha un solo H1), ma la dimensione potrebbe seguire la fonte. **Da decidere:** allineare titolo (56/66), sottotitolo (28/39) e filetto (186×1px scuro) alla fonte.
+Scelte nostre: la fonte limita titolo e sottotitolo a 820px, il wireframe no (regola del 2026-11-30: titoli e testi fino ai margini). Responsive non rilevato sulla fonte: titolo 44/52 sotto 1200px, 40/48 sotto 1024px, 32/40 su mobile (INFERENZA). Il contenitore bianco con padding 0 26 della fonte non serve: il fondo è già bianco.
 
 ## 7 · Parla con un esperto (form) — `/it-it/descrizione-del-prodotto`
 
@@ -144,11 +147,11 @@ Componente "Contattaci". Rilevato il 2026-12-02.
 | Campo | altezza 60, padding-left 33, 16/20 peso 500 | uguale |
 | Passo tra campi | 107px | 107px |
 | Etichetta a linguetta | 12/16, peso 500, a x+33 dal campo | uguale |
-| Area di testo | 199px | 140px |
-| Telefono | padding-left 70 (selettore bandiera) | prefisso testuale "IT +39" |
+| Area di testo | 199px | 199px (allineata il 2026-12-03) |
+| Telefono | padding-left 70, selettore con bandiera, altezza 57 | selettore del prefisso con bandiera, testo a 132, altezza 60 (come gli altri campi) |
 | Pulsante INVIA | 111×54, padding 15/34, fondo #06161F | 113×54, fondo scuro |
 
-Campi ripresi tali e quali: Nome, Cognome, E-mail, Paese, Numero di telefono, Seleziona la tua richiesta, Azienda, Titolo, Specificare il proprio interesse, privacy e cookie policy, consenso marketing. Differenze: area di testo più bassa nel wireframe (140 invece di 199) e telefono senza selettore con bandiera. Menu a tendina: freccia a 24px dal bordo (PROPOSTA: il componente fanuc.eu usa un proprio selettore).
+Campi ripresi tali e quali: Nome, Cognome, E-mail, Paese, Numero di telefono, Seleziona la tua richiesta, Azienda, Titolo, Specificare il proprio interesse, privacy e cookie policy, consenso marketing. Telefono: nel wireframe la bandiera è decorativa (in tre grigi) e il selettore ha sei prefissi di esempio (+39, +49, +33, +34, +41, +43); in Drupal il widget cambia la bandiera con il paese e propone tutti i paesi. L'altezza è 60 e non 57 per mantenere il passo di 107px tra i campi. Menu a tendina: freccia a 24px dal bordo (PROPOSTA: il componente fanuc.eu usa un proprio selettore).
 
 ## Footer — `/it-it/fanuc-iper-ammortamento-2026`
 
@@ -181,11 +184,10 @@ Il footer è più basso perché abbiamo tolto i link che portano fuori dalla lan
 
 Dettaglio dei claim e dello stato di verifica: `docs/claims-ledger.md`. Keyword: `docs/02-research/keyword-landing-crx.md`.
 
-## Punti da decidere emersi dal confronto
+## Punti ancora da decidere
 
-1. **Banner iperammortamento:** variante dentro i margini (come ora) o a tutta larghezza (come in home).
-2. **Blocco "Affidabilità FANUC":** allineare dimensioni di titolo, sottotitolo e filetto alla fonte.
-3. **CTA dell'header:** posizione (oggi 27px più a destra) e, su mobile, a tutta larghezza sotto il logo come su fanuc.eu.
-4. **Area di testo e telefono nel form:** altezza 199 invece di 140 e selettore con bandiera come la fonte.
-5. **Indirizzo della home con parametri Google Ads:** confermare quale blocco della home è l'iperammortamento.
-6. **FAQ:** indicare un componente di riferimento su fanuc.eu, oppure confermare la proposta.
+Allineati il 2026-12-03: banner iperammortamento, blocco Affidabilità FANUC, CTA dell'header (desktop e mobile), area di testo e telefono del form.
+
+1. **Indirizzo della home con parametri Google Ads:** confermare quale blocco della home è l'iperammortamento. Il wireframe usa la variante con pannello a destra.
+2. **FAQ:** indicare un componente di riferimento su fanuc.eu, oppure confermare la proposta.
+3. **Altezza del banner iperammortamento:** 960px come la fonte, oppure altezza dal contenuto (vedi nota nella sezione 5).

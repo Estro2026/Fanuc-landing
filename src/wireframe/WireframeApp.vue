@@ -94,8 +94,8 @@
         </ul>
       </section>
 
-      <!-- 5. IPERAMMORTAMENTO — componente Drupal "Dispositivi CRX": immagine al vivo, pannello scuro sulla metà destra, H2 42/52, testo 20/28 largo 474px, CTA -->
-      <section id="incentivi" class="wf-module wf-shell">
+      <!-- 5. IPERAMMORTAMENTO — banner della home fanuc.eu a tutta larghezza (1425×960): immagine al vivo, pannello scuro 713px sulla metà destra con opacity .8, testo a 96px dal bordo del pannello -->
+      <section id="incentivi" class="wf-module">
         <div class="wf-banner">
         <div class="wf-ph wf-banner__img">IMMAGINE · CRX in linea interconnessa</div>
         <div class="wf-banner__panel">
@@ -111,10 +111,10 @@
         </div>
       </section>
 
-      <!-- 6. PERCHÉ FANUC — componente Drupal "Costruisci il tuo futuro con FANUC": titolo e testo centrati, filetto -->
+      <!-- 6. PERCHÉ FANUC — pagina "Costruisci il tuo futuro con FANUC": titolo 56/66, sottotitolo 28/39 (mb 64), filetto 186×1 scuro -->
       <section id="perche-fanuc" class="wf-module wf-shell wf-center">
-        <h2 class="wf-h2">Affidabilità FANUC, assistenza in Italia</h2>
-        <p class="wf-body">Robustezza verificata con test di vita accelerati, supporto e assistenza FANUC in Italia dalla scelta del modello all'avvio, formazione CRX gratuita per il tuo team.</p>
+        <h2 class="wf-center__title">Affidabilità FANUC, assistenza in Italia</h2>
+        <p class="wf-lead wf-center__text">Robustezza verificata con test di vita accelerati, supporto e assistenza FANUC in Italia dalla scelta del modello all'avvio, formazione CRX gratuita per il tuo team.</p>
         <span class="wf-center__rule" aria-hidden="true"></span>
         <ul class="wf-logos" aria-label="Loghi clienti">
           <li v-for="n in 5" :key="n" class="wf-ph">LOGO CLIENTE</li>
@@ -144,8 +144,18 @@
               <div class="wf-field"><label for="f-paese">Paese *</label>
                 <select id="f-paese" required><option>Italia</option></select>
               </div>
+              <!-- Telefono con selettore del prefisso e bandiera (come fanuc.eu). La bandiera è decorativa: in Drupal il widget la cambia con il paese -->
               <div class="wf-field wf-field--tel"><label for="f-tel">Numero di telefono *</label>
-                <span class="wf-field__prefix" aria-hidden="true">IT +39</span><input id="f-tel" type="tel" required />
+                <span class="wf-flag" aria-hidden="true"></span>
+                <select class="wf-dial" id="f-prefisso" name="prefisso" aria-label="Prefisso internazionale">
+                  <option value="+39" selected>+39</option>
+                  <option value="+49">+49</option>
+                  <option value="+33">+33</option>
+                  <option value="+34">+34</option>
+                  <option value="+41">+41</option>
+                  <option value="+43">+43</option>
+                </select>
+                <input id="f-tel" type="tel" required />
               </div>
             </div>
             <div class="wf-form__col">
@@ -352,7 +362,8 @@ body { margin: 0; }
 /* Header */
 .wf-header { position: relative; z-index: 10; background: #fff; }
 .wf-header__strip { height: var(--strip); background: var(--accent); }
-.wf-header__bar { height: var(--bar); display: flex; align-items: center; justify-content: space-between; padding-right: 48px; }
+/* CTA allineata alla fonte: termina a 74px dal bordo (riga fanuc.eu: padding 48 + 26) */
+.wf-header__bar { height: var(--bar); display: flex; align-items: center; justify-content: space-between; padding-right: 74px; }
 .wf-header__logo { width: var(--logo-w); height: var(--logo-h); object-fit: contain; object-position: left center; filter: grayscale(1) brightness(.35); }
 
 /* 1. Hero — 747px a 1440×900 */
@@ -434,10 +445,9 @@ body { margin: 0; }
 .wf-tile__img { flex: 0 0 120px; height: 80px; padding: 0; font-size: 11px; background: #a6a6a6; color: #fff; }
 .wf-tile__label { margin-left: 16px; font-size: 16px; line-height: 22px; font-weight: 700; text-transform: uppercase; }
 
-/* 5 · Banner ("Dispositivi CRX", fanuc.eu @1440): dentro i margini (1185×893), pannello #06161F con opacity .8 sulla metà destra,
-   testo a 96px dal bordo del pannello, largo 474px. L'opacità è su un livello a parte, il testo resta pieno. */
-/* Altezza data dal contenuto + padding uniforme (--pad-box), non più dal formato 1185×893 */
-.wf-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+/* 5 · Banner della home fanuc.eu @1440: a tutta larghezza (1425×960), pannello #06161F di 713px (metà destra) con opacity .8,
+   testo a 96px dal bordo del pannello, largo ~475px. L'opacità è su un livello a parte, il testo resta pieno. */
+.wf-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 960px; }
 /* Segnaposto immagine "a croce" esteso sotto il pannello: le diagonali si vedono attraverso l'opacità .8 */
 .wf-banner__img {
   grid-column: 1 / -1; grid-row: 1; height: 100%; padding-right: 50%;
@@ -446,7 +456,7 @@ body { margin: 0; }
     linear-gradient(to bottom right, transparent calc(50% - 1.5px), #8c8c8c calc(50% - 1.5px), #8c8c8c calc(50% + 1.5px), transparent calc(50% + 1.5px)),
     var(--ph);
 }
-.wf-banner__panel { position: relative; grid-column: 2; grid-row: 1; color: #fff; display: flex; align-items: center; padding: var(--pad-box); }
+.wf-banner__panel { position: relative; grid-column: 2; grid-row: 1; color: #fff; display: flex; align-items: center; padding: var(--pad-box) 142px var(--pad-box) 96px; }
 .wf-banner__panel::before { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: .8; }
 .wf-banner__text { position: relative; }
 .wf-banner__text { width: 100%; }
@@ -455,10 +465,12 @@ body { margin: 0; }
 .wf-banner .wf-footnote { color: #bfbfbf; }
 
 /* 6 · Blocco centrato ("Costruisci il tuo futuro con FANUC") */
+/* Misure della pagina "Costruisci il tuo futuro con FANUC": titolo 56/66 bold (mb 32), sottotitolo 28/39 (mb 64), filetto 186×1 scuro */
 .wf-center { text-align: center; }
-.wf-center .wf-h2, .wf-center .wf-body { margin-inline: auto; }
-.wf-center__rule { display: block; width: 140px; height: 3px; background: var(--line); margin: 32px auto 0; }
-.wf-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 56px; }
+.wf-center__title { font-size: 56px; line-height: 66px; font-weight: 700; margin-bottom: 32px; }
+.wf-center__text { margin-bottom: 64px; }
+.wf-center__rule { display: block; width: 186px; height: 1px; background: var(--ink); margin: 0 auto; }
+.wf-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 64px; }
 .wf-logos li { height: 80px; font-size: 11px; }
 
 /* FAQ */
@@ -478,7 +490,7 @@ body { margin: 0; }
 .wf-field { position: relative; margin-bottom: 47px; }
 .wf-field label { position: absolute; top: -14px; left: 25px; background: var(--band); padding: 0 8px; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; }
 .wf-field input, .wf-field select, .wf-field textarea { display: block; width: 100%; height: 60px; background: #fff; border: 1px solid var(--line); padding: 0 0 0 33px; font: 500 16px/20px Arial, sans-serif; color: var(--ink); border-radius: 0; }
-.wf-field textarea { height: 140px; padding: 20px 16px 0 33px; resize: vertical; }
+.wf-field textarea { height: 199px; padding: 18px 16px 0 33px; resize: vertical; }
 /* Menu a tendina: freccia propria a 24px dal bordo destro (prima quella del browser stava attaccata al bordo) */
 .wf-field select {
   appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 64px;
@@ -486,9 +498,13 @@ body { margin: 0; }
 }
 .wf-field input:focus, .wf-field select:focus, .wf-field textarea:focus { outline: 2px solid var(--ink); outline-offset: -2px; }
 .wf-field label { z-index: 1; }
-.wf-field--tel { display: flex; }
-.wf-field__prefix { flex: 0 0 auto; display: flex; align-items: center; padding: 0 12px 0 33px; height: 60px; background: #fff; border: 1px solid var(--line); border-right: 0; font-size: 14px; font-weight: 700; }
-.wf-field--tel input { padding-left: 8px; }
+/* Telefono: bandiera decorativa (grigi, wireframe) + selettore del prefisso dentro il campo; il testo inizia a 132px (fanuc.eu: 70px con il solo widget) */
+.wf-field--tel { position: relative; }
+.wf-flag { position: absolute; left: 20px; top: 50%; width: 24px; height: 16px; transform: translateY(-50%); z-index: 2; pointer-events: none; outline: 1px solid var(--line);
+  background: linear-gradient(to right, #8c8c8c 0 33.4%, #fff 33.4% 66.7%, #404040 66.7%); }
+.wf-field .wf-dial { position: absolute; left: 0; top: 0; z-index: 1; width: 120px; border: 0; padding: 0 40px 0 50px;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 20 13' fill='none'%3E%3Cpath d='M.5.8 10 11.6 19.5.8' stroke='%23262626' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.wf-field--tel input { padding-left: 132px; }
 .wf-form__req { font-size: 12px; line-height: 16px; margin: -31px 0 24px; }
 .wf-check { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 24px; margin-bottom: 24px; }
 .wf-check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--ink); flex-shrink: 0; }
@@ -515,15 +531,18 @@ body { margin: 0; }
   .wf-carousel__viewport { margin-right: -48px; }
   .wf-carousel__track { padding-right: 48px; }
   .wf-carousel__arrow { right: 28px; }
+  .wf-banner__panel { padding: var(--pad-box) 48px; }
+  .wf-center__title { font-size: 44px; line-height: 52px; }
 }
 /* Tablet */
 @media (max-width: 1023px) {
   .wf-tiles { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .wf-media-text { grid-template-columns: 1fr; gap: 32px; }
   .wf-media-text__text { padding-left: 0; }
-  .wf-banner { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .wf-banner { grid-template-columns: 1fr; min-height: 0; }
   .wf-banner__panel::before { opacity: 1; } /* impilato: il pannello non è più sopra l'immagine */
-  .wf-banner__img { grid-column: 1; height: 360px; padding-right: 12px; }
+  .wf-banner__img { grid-column: 1; height: 360px; padding-right: 0; }
+  .wf-center__title { font-size: 40px; line-height: 48px; }
   .wf-banner__panel { grid-column: 1; grid-row: 2; }
   /* Menu ancore tablet/mobile: pulsante SEZIONI + pannello a tendina, CTA sempre visibile */
   .wf-anchors__bar { position: relative; gap: 16px; }
@@ -543,8 +562,12 @@ body { margin: 0; }
 @media (max-width: 767px) {
   .wf-shell { padding-inline: 16px; }
   .wf { --strip: 16px; --bar: 72px; --logo-w: 127px; --logo-h: 32px; }
-  .wf-header__bar { padding-right: 16px; }
-  .wf-header .wf-btn { padding: 10px 16px; font-size: 14px; line-height: 20px; }
+  /* Header mobile come fanuc.eu: logo, poi CTA a tutta larghezza sotto (logo a y+17, CTA a 11px dal logo) */
+  .wf-header__bar { flex-direction: column; align-items: flex-start; justify-content: flex-start; height: auto; gap: 11px; padding: 17px 16px 16px; }
+  .wf-header .wf-btn { width: 100%; text-align: center; padding: 10.432px 24px; font-size: 14px; line-height: 20px; }
+  .wf-center__title { font-size: 32px; line-height: 40px; margin-bottom: 24px; }
+  .wf-center__text { margin-bottom: 32px; }
+  .wf-logos { margin-top: 32px; }
   .wf-hero { grid-template-columns: 1fr; min-height: 0; padding-block: 0; }
   .wf-hero__img { order: -1; height: auto; aspect-ratio: 375 / 246; }
   .wf-hero .wf-h1 { font-size: 32px; line-height: 40px; margin-bottom: 32px; }
@@ -574,6 +597,7 @@ body { margin: 0; }
   .wf-tile__img { flex-basis: 96px; height: 64px; }
   .wf-banner__img { height: 246px; }
   .wf { --pad-box: 56px; }
+  .wf-flag { left: 16px; }
   .wf-banner__panel { padding: var(--pad-box) 16px; }
   .wf-banner .wf-btn { display: block; text-align: center; }
   .wf-form__req { margin-top: -24px; }

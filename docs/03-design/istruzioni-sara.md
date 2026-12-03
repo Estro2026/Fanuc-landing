@@ -190,3 +190,11 @@
 - Corrette due righe di visual-audit.md: altezza card (405 vs 406 = OK) e larghezza tessere (differenza = solo barra di scorrimento).
 - L'URL della home con gclid non è stato aperto con i parametri (per non generare un clic sulla campagna).
 
+
+## 2026-12-03 · Wireframe allineato alla fonte (punti 1–4)
+- Fonte: CLIENTE (Sara: "allinea questi punti alla fonte"). Copy: invariato.
+- 1 Banner iperammortamento: variante della home, a tutta larghezza 1425x960, pannello 713px con opacity .8, testo a 96px dal bordo (padding 70/142/70/96). Sotto 1200px padding orizzontale 48; sotto 1024px impilato. Nota: con altezza 960 il testo lascia ~210px sopra e sotto (spazio che Sara aveva segnalato eccessivo il 2026-11-30): decisione aperta.
+- 2 Blocco Affidabilità FANUC: titolo 56/66 (mb 32), sottotitolo 28/39 (mb 64), filetto 186x1px scuro, 64px prima dei loghi. Responsive: 44/52 sotto 1200px, 40/48 sotto 1024px, 32/40 su mobile (INFERENZA).
+- 3 CTA header: desktop termina a x1351 (padding destro 74); mobile logo a x16 y33 e CTA a tutta larghezza sotto, a y76.
+- 4 Form: area di testo 199px; telefono con selettore del prefisso e bandiera decorativa (testo a 132px, altezza 60 per mantenere il passo di 107).
+- Aggiornati: fonti-sezioni.md, visual-audit.md, richiesta-materiali.md (immagine banner 3:2, min 2850x1920), asset-manifest.md, release-checklist.md, README del pacchetto Drupal.

@@ -1,6 +1,6 @@
 # Asset Manifest — FANUC CRX Landing (versione wireframe)
 
-> Aggiornato: 2026-12-02 · riferimento: wireframe `wireframe-conversione`, pagina dal commit `143610d`
+> Aggiornato: 2026-12-03 (banner a tutta larghezza) · riferimento: wireframe `wireframe-conversione`, pagina dal commit `143610d`
 > Sostituisce il manifest del 2026-11-17, scritto per il mockup (video, pittogrammi CANTO, Druk Medium, tagline).
 > Nel wireframe **non c'è nessun asset FANUC caricato da server esterni**: tutte le immagini sono segnaposto. Specifiche e priorità: `docs/06-handoff/richiesta-materiali.md`.
 
@@ -14,7 +14,7 @@ Stati: **IN USO** (nel wireframe) · **SEGNAPOSTO** (sostituire) · **MISSING** 
 | problema-media | Problema PMI | Video 16:9 con play 60px (o immagine) | 593×333 | video 1920×1080; poster 1186×666 | SEGNAPOSTO / MISSING | Video di presentazione serie CRX: usare quello di fanuc.eu (autorizzazione) o uno dedicato. Sottotitoli `.vtt` |
 | benefit-1 … benefit-8 | 8 benefit (carosello) | Immagine 1:1 | 172×172 | 344×344 | SEGNAPOSTO / MISSING | Soggetti: CRX-30iA con carico · CRX in linea · presa e posizionamento · CRX Food · contatto e arresto · installazione · tablet teach pendant · pinza Schmalz. In alternativa pittogrammi SVG ufficiali |
 | app-1 … app-6 | Applicazioni | Immagine 3:2 | 120×80 | 240×160 | SEGNAPOSTO / MISSING | Metalmeccanica · Food & Beverage · Logistica e packaging · Elettronica · Automotive · Medicale |
-| banner-iper | Iperammortamento | Immagine 7:4 | 1185×678 (tablet 360 di altezza, mobile 246) | 2370×1356 | SEGNAPOSTO / MISSING | Soggetto nella metà sinistra: a destra c'è il pannello con opacity 0,8 |
+| banner-iper | Iperammortamento | Immagine 3:2 a tutta larghezza | 1425×960 (tablet 360 di altezza, mobile 246) | 2850×1920 | SEGNAPOSTO / MISSING | Soggetto nella metà sinistra: a destra c'è il pannello con opacity 0,8 |
 | loghi-clienti (×5) | Perché FANUC | Loghi SVG | 224×80 ciascuno | SVG | SEGNAPOSTO / **BLOCCATO** | Senza autorizzazione scritta del cliente non pubblicabili |
 | icone-social (×3) | Footer | Icone SVG | cerchio 30×30 | SVG | **SEGNAPOSTO** | Oggi sono le lettere F · Y · L dentro il cerchio. Servono le icone Facebook, YouTube, LinkedIn come su fanuc.eu |
 
