@@ -198,3 +198,8 @@
 - 3 CTA header: desktop termina a x1351 (padding destro 74); mobile logo a x16 y33 e CTA a tutta larghezza sotto, a y76.
 - 4 Form: area di testo 199px; telefono con selettore del prefisso e bandiera decorativa (testo a 132px, altezza 60 per mantenere il passo di 107).
 - Aggiornati: fonti-sezioni.md, visual-audit.md, richiesta-materiali.md (immagine banner 3:2, min 2850x1920), asset-manifest.md, release-checklist.md, README del pacchetto Drupal.
+
+## 2026-12-03 · Banner iperammortamento: altezza 960px confermata
+- Fonte: CLIENTE (Sara: "Sì, 960px"). Stato: APPROVATO.
+- Il banner resta alto 960px come la fonte (home fanuc.eu). Con 960 il testo (538px) lascia ~210px sopra e sotto: accettato. Sostituisce per questo banner l'altezza dal contenuto del 2026-11-30; il padding unico --pad-box (70px) resta per la sezione form.
+- Nessuna modifica al codice. Aggiornati fonti-sezioni.md, visual-audit.md, release-checklist.md.

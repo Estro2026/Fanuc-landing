@@ -117,7 +117,7 @@ Componente: banner con immagine e **pannello scuro #06161F con opacity 0,8**. In
 
 Responsive (non rilevato sulla fonte, scelte nostre): sotto 1200px il padding orizzontale del pannello passa a 48; sotto 1024px immagine e pannello si impilano (immagine alta 360, 246 su mobile) e il pannello diventa pieno, senza opacità, perché non è più sopra l'immagine.
 
-Attenzione: con altezza 960 il testo (538px) lascia circa 210px sopra e sotto. È ciò che fa la fonte, ma torna a essere lo spazio che hai segnalato il 2026-11-30 come eccessivo. Se si preferisce l'altezza dal contenuto basta togliere il `min-height`.
+**Decisione di Sara (2026-12-03): altezza 960px, come la fonte.** Il testo (538px) lascia circa 210px sopra e sotto: è lo spazio della fonte e sostituisce la regola dell'altezza dal contenuto del 2026-11-30 per questo banner. Il padding unico (`--pad-box`, 70px) resta per la sezione form.
 
 L'indirizzo che hai indicato contiene i parametri di una campagna Google Ads (`gclid` e altri). Non l'ho aperto con quei parametri, per non generare un clic sulla campagna: ho aperto la home senza parametri. Senza parametri la home non cita l'iperammortamento: se con i parametri compare un blocco dedicato, dimmi quale.
 
@@ -186,8 +186,7 @@ Dettaglio dei claim e dello stato di verifica: `docs/claims-ledger.md`. Keyword:
 
 ## Punti ancora da decidere
 
-Allineati il 2026-12-03: banner iperammortamento, blocco Affidabilità FANUC, CTA dell'header (desktop e mobile), area di testo e telefono del form.
+Allineati il 2026-12-03: banner iperammortamento (altezza 960px confermata da Sara), blocco Affidabilità FANUC, CTA dell'header (desktop e mobile), area di testo e telefono del form.
 
 1. **Indirizzo della home con parametri Google Ads:** confermare quale blocco della home è l'iperammortamento. Il wireframe usa la variante con pannello a destra.
 2. **FAQ:** indicare un componente di riferimento su fanuc.eu, oppure confermare la proposta.
-3. **Altezza del banner iperammortamento:** 960px come la fonte, oppure altezza dal contenuto (vedi nota nella sezione 5).

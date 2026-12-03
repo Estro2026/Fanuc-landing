@@ -36,7 +36,6 @@ Tecnica (Drupal)
 
 Responsive e zoom
 - [ ] Controllo a 1024, 1280 e 320px (verificati finora: 1440, 1920, 768, 375; zoom 100%, 125%, 150%)
-- [ ] **Banner iperammortamento:** altezza 960px come la fonte, che lascia ~210px sopra e sotto il testo; decidere se tenerla
 - [ ] **Hero a zoom 175%:** a 823×460 la nota con l'asterisco esce di circa 30px dalla viewport. Decidere se accettabile
 - [ ] Test su Safari iOS e Chrome Android (touch, swipe del carosello, tendina "SEZIONI")
 - [ ] Confronto con il tema Drupal reale, non solo con le misure rilevate
@@ -65,7 +64,7 @@ Struttura (7 sezioni + header e footer) — ordine richiesto
 - [x] 2 Problema PMI: 3 punti (mancano persone, compiti ripetitivi, paura della complessità)
 - [x] 3 Otto benefit: carosello con frecce Drupal (Precedente solo dopo aver avanzato, Avanti fino all'ultima card), barra a segmenti, swipe su mobile
 - [x] 4 Applicazioni per settore: 6 tessere
-- [x] 5 Iperammortamento: banner a tutta larghezza 1425×960 come la home, pannello 713px con opacity 0,8; cos'è, perché CRX, cosa serve, CTA "Scopri se la tua azienda può accedere", nota "non è consulenza fiscale"
+- [x] 5 Iperammortamento: banner a tutta larghezza 1425×960 come la home (altezza 960 confermata da Sara il 2026-12-03), pannello 713px con opacity 0,8; cos'è, perché CRX, cosa serve, CTA "Scopri se la tua azienda può accedere", nota "non è consulenza fiscale"
 - [x] 6 Perché FANUC: blocco centrato con le misure della fonte (titolo 56/66, sottotitolo 28/39, filetto 186×1), 5 segnaposto loghi
 - [x] 7 FAQ (7 domande) e form "Parla con un esperto" (stesso componente "Contattaci" di fanuc.eu: area di testo 199px, telefono con selettore del prefisso e bandiera)
 - [x] Footer a colonne che non fa uscire dalla landing: i link portano alle sezioni; solo pagine legali e social si aprono in nuova scheda

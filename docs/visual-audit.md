@@ -44,7 +44,7 @@
 | Tessera applicazione | 379×112, gap 32, immagine 120×80 (pagina senza barra di scorrimento: contenitore 1200) | 374×112 a 1425 utili; a 1440 utili sarebbe 379 | 0 a parità di larghezza | OK (la differenza di 5px è solo la barra di scorrimento) |
 | FAQ: domanda | — | 28/39,2, riga alta 79px | — | PENDING (nessun componente di riferimento indicato) |
 | Banner iperammortamento: larghezza (home) | a tutta larghezza, 1425px | 1425px | 0 | OK (allineato il 2026-12-03; prima 1185) |
-| Banner: altezza | 960px | 960px (`min-height`) | 0 | OK (prima 678). Con 960 il testo lascia ~210px sopra e sotto: vedi nota in `fonti-sezioni.md` |
+| Banner: altezza | 960px | 960px (`min-height`) | 0 | OK (prima 678). Altezza 960 confermata da Sara il 2026-12-03: il testo lascia ~210px sopra e sotto, come la fonte |
 | Banner: pannello | 713px a x713, #06161F, opacity 0,8 | 713px a x713, grigio #262626, opacity 0,8 | colore | OK (colore grigio per il wireframe) |
 | Banner: testo | a 96px dal bordo del pannello, largo 471, H2 42/52 | a x809 (96 dal bordo), largo 475, H2 42/52 | +4 | OK |
 | Perché FANUC: titolo | 56/66 bold centrato (`/costruisci-il-tuo-futuro-con-fanuc`, H1 nella pagina) | 56/66 bold centrato (H2), margine sotto 32 | 0 | OK (allineato il 2026-12-03; prima 42/52) |
@@ -107,9 +107,8 @@
 
 Allineati il 2026-12-03: banner iperammortamento (home a tutta larghezza), blocco "Perché FANUC", CTA dell'header (desktop e mobile), area di testo e telefono del form.
 
-1. Altezza del banner iperammortamento: 960px come la fonte o dal contenuto (con 960 il testo lascia ~210px sopra e sotto).
-2. Zoom 175%: accettare l'uscita di 30px della nota in hero, oppure compattare ancora.
-3. Colori e font reali: ripetere l'audit a colori e con DIN Pro, perché cambiano wrapping e altezze.
-4. Controllo a 1024, 1280 e 320px: eseguiti il 2026-12-03 solo 768, 1100 e 1440 per le parti modificate; 1024, 1280 e 320 non ancora.
-5. Confronto con il tema Drupal reale una volta disponibile.
-6. FAQ: nessun componente di riferimento indicato. Home con parametri Google Ads: blocco da confermare (vedi `docs/03-design/fonti-sezioni.md`).
+1. Zoom 175%: accettare l'uscita di 30px della nota in hero, oppure compattare ancora.
+2. Colori e font reali: ripetere l'audit a colori e con DIN Pro, perché cambiano wrapping e altezze.
+3. Controllo a 1024, 1280 e 320px: eseguiti il 2026-12-03 solo 768, 1100 e 1440 per le parti modificate; 1024, 1280 e 320 non ancora.
+4. Confronto con il tema Drupal reale una volta disponibile.
+5. FAQ: nessun componente di riferimento indicato. Home con parametri Google Ads: blocco da confermare (vedi `docs/03-design/fonti-sezioni.md`).
